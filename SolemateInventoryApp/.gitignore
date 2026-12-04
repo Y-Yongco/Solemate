@@ -1,0 +1,16 @@
+## Build & Visual Studio artifacts
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Raw SQL Server data/log files (keep SQL scripts instead)
+*.mdf
+*.ldf
+*.ndf
+
+## NuGet packages (if added later)
+packages/

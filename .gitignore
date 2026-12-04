@@ -1,0 +1,19 @@
+# Ignore everything in source/repos by default
+/*
+
+# Allow the .gitignore file itself
+!.gitignore
+
+# Allow the SolemateInventoryApp folder and everything inside it
+!SolemateInventoryApp/
+!SolemateInventoryApp/**
+
+# Ignore build artifacts, IDE folders, and raw SQL database files inside SolemateInventoryApp
+SolemateInventoryApp/**/[Bb]in/
+SolemateInventoryApp/**/[Oo]bj/
+SolemateInventoryApp/.vs/
+SolemateInventoryApp/**/*.user
+SolemateInventoryApp/**/*.suo
+SolemateInventoryApp/**/*.mdf
+SolemateInventoryApp/**/*.ldf
+SolemateInventoryApp/**/*.ndf
