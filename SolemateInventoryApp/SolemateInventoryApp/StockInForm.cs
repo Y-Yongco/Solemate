@@ -92,12 +92,30 @@ namespace SolemateInventoryApp
                     }
                 }
 
+                NotificationService.CreateNotification(
+                    "Stock-In Recorded: " + itemName,
+                    string.Format("Received +{0} unit(s) under Ref {1} by {2}. Balance: {3}.",
+                        acceptedQty, refNo, SessionContext.CurrentUserName, updatedStock),
+                    "StockIn",
+                    refNo,
+                    itemId,
+                    SessionContext.CurrentUserId);
+
                 string msg = string.Format(
                     "Stock-In Complete.\nReference No.: {0}\nUpdated Stock Balance: {1}",
                     refNo, updatedStock);
 
                 if (restockTriggered)
                 {
+                    NotificationService.CreateNotification(
+                        "Low-Stock Alert: " + itemName,
+                        string.Format("'{0}' is at or below reorder threshold ({1}). Current stock: {2}.",
+                            itemName, reorderLevel, updatedStock),
+                        "LowStock",
+                        refNo,
+                        itemId,
+                        SessionContext.CurrentUserId);
+
                     msg += string.Format(
                         "\n\n[LOW-STOCK ALERT FOR ADMIN] '{0}' is at or below reorder level ({1}).",
                         itemName, reorderLevel);

@@ -60,6 +60,7 @@
       <Association Name="Employee_PurchaseOrder1" Member="PurchaseOrders1" ThisKey="EmployeeId" OtherKey="PreparedById" Type="PurchaseOrder" />
       <Association Name="Employee_Requisition" Member="Requisitions" ThisKey="EmployeeId" OtherKey="ApprovedById" Type="Requisition" />
       <Association Name="Employee_Requisition1" Member="Requisitions1" ThisKey="EmployeeId" OtherKey="RequestedById" Type="Requisition" />
+      <Association Name="Employee_Notification" Member="Notifications" ThisKey="EmployeeId" OtherKey="PerformedById" Type="Notification" />
     </Type>
   </Table>
   <Table Name="dbo.InventoryTransactions" Member="InventoryTransactions">
@@ -88,6 +89,7 @@
       <Association Name="Item_InventoryTransaction" Member="InventoryTransactions" ThisKey="ItemId" OtherKey="ItemId" Type="InventoryTransaction" />
       <Association Name="Item_PurchaseOrderItem" Member="PurchaseOrderItems" ThisKey="ItemId" OtherKey="ItemId" Type="PurchaseOrderItem" />
       <Association Name="Item_RequisitionItem" Member="RequisitionItems" ThisKey="ItemId" OtherKey="ItemId" Type="RequisitionItem" />
+      <Association Name="Item_Notification" Member="Notifications" ThisKey="ItemId" OtherKey="ItemId" Type="Notification" />
     </Type>
   </Table>
   <Table Name="dbo.PurchaseOrderItems" Member="PurchaseOrderItems">
@@ -148,6 +150,21 @@
       <Association Name="Requisition_RequisitionItem" Member="RequisitionItems" ThisKey="RequisitionId" OtherKey="RequisitionId" Type="RequisitionItem" />
       <Association Name="Employee_Requisition" Member="Employee" ThisKey="ApprovedById" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
       <Association Name="Employee_Requisition1" Member="Employee1" ThisKey="RequestedById" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Notifications" Member="Notifications">
+    <Type Name="Notification">
+      <Column Name="NotificationId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Title" Type="System.String" DbType="NVarChar(140) NOT NULL" CanBeNull="false" />
+      <Column Name="Message" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Category" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="ReferenceNumber" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
+      <Column Name="ItemId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PerformedById" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="IsRead" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedAt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Association Name="Employee_Notification" Member="Employee" ThisKey="PerformedById" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+      <Association Name="Item_Notification" Member="Item" ThisKey="ItemId" OtherKey="ItemId" Type="Item" IsForeignKey="true" />
     </Type>
   </Table>
   <Function Name="dbo.usp_CreateRequisition" Method="usp_CreateRequisition">

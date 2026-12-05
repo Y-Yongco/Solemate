@@ -40,11 +40,34 @@ namespace SolemateInventoryApp
                         "Items: {0}   |   At/Below Reorder Level: {1}   |   Transactions: {2}",
                         totalItems, lowStockCount, totalTx);
                 }
+
+                RefreshNotificationBadge();
             }
             catch (Exception ex)
             {
                 DbHelper.ShowDbError(ex, "Dashboard Refresh Error");
             }
+        }
+
+        private void RefreshNotificationBadge()
+        {
+            try
+            {
+                int unread = NotificationService.GetUnreadCount();
+                btnNotifications.Text = unread > 0
+                    ? string.Format("Notifications ({0} Unread)", unread)
+                    : "Notifications";
+            }
+            catch
+            {
+                btnNotifications.Text = "Notifications";
+            }
+        }
+
+        private void btnNotifications_Click(object sender, EventArgs e)
+        {
+            using (var f = new NotificationsForm()) { f.ShowDialog(); }
+            RefreshSummary();
         }
 
         private void btnInventory_Click(object sender, EventArgs e)

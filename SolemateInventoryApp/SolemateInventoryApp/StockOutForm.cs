@@ -95,6 +95,15 @@ namespace SolemateInventoryApp
                             qty);
                     }
 
+                    NotificationService.CreateNotification(
+                        "Shortage Hold: " + itemName,
+                        string.Format("Requested {0} of '{1}', only {2} available (Ref {3}, Hold {4}).",
+                            qty, itemName, availableStock, refNo, holdReqNum),
+                        "ShortageHold",
+                        holdReqNum,
+                        itemId,
+                        SessionContext.CurrentUserId);
+
                     MessageBox.Show(
                         string.Format(
                             "Insufficient stock for '{0}' (Available: {1}, Requested: {2}).\nShortage flagged and transaction held under Requisition {3} for Admin review (override or reject).",
@@ -126,12 +135,30 @@ namespace SolemateInventoryApp
                     }
                 }
 
+                NotificationService.CreateNotification(
+                    "Stock-Out Issued: " + itemName,
+                    string.Format("Issued -{0} unit(s) under Ref {1} by {2}. Balance: {3}.",
+                        qty, refNo, SessionContext.CurrentUserName, updatedStock),
+                    "StockOut",
+                    refNo,
+                    itemId,
+                    SessionContext.CurrentUserId);
+
                 string msg = string.Format(
                     "Stock-Out Complete.\nReference No.: {0}\nUpdated Stock Balance: {1}",
                     refNo, updatedStock);
 
                 if (restockTriggered)
                 {
+                    NotificationService.CreateNotification(
+                        "Low-Stock Alert: " + itemName,
+                        string.Format("'{0}' reached/dropped below reorder level ({1}). Current stock: {2}.",
+                            itemName, reorderLevel, updatedStock),
+                        "LowStock",
+                        refNo,
+                        itemId,
+                        SessionContext.CurrentUserId);
+
                     msg += string.Format(
                         "\n\n[LOW-STOCK ALERT FOR ADMIN] '{0}' is at or below reorder level ({1}).",
                         itemName, reorderLevel);
