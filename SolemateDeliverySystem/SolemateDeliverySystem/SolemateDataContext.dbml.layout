@@ -1,0 +1,271 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 14.25, 27.25" name="SolemateDataContext">
+  <DataContextMoniker Name="/SolemateDataContext" />
+  <nestedChildShapes>
+    <classShape Id="38b6d08b-0176-4690-90c7-ce194ef97756" absoluteBounds="9.25, 16.125, 2, 2.9247054036458309">
+      <DataClassMoniker Name="/SolemateDataContext/Delivery" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c8a94d29-27d9-4c3b-969b-568c7690dd55" absoluteBounds="9.265, 16.585, 1.9700000000000002, 2.364705403645833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="27961bd4-5d37-4d1f-a5de-b4d82222756a" absoluteBounds="3.75, 6.75, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/SolemateDataContext/Supplier" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a07265e9-2f1a-4642-a87b-95cd55b1a3a5" absoluteBounds="3.765, 7.21, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="7a8d0a4d-f252-4556-a56a-618b46977ca7" absoluteBounds="12, 16.375, 2, 2.3478011067708309">
+      <DataClassMoniker Name="/SolemateDataContext/DeliveryItem" />
+      <nestedChildShapes>
+        <elementListCompartment Id="1dd5daff-abbc-4d82-9f96-72ace2ed54ac" absoluteBounds="12.015, 16.835, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="8a33552c-373e-4c36-adde-791596ca8508" absoluteBounds="0.75, 12.75, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/SolemateDataContext/Employee" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a30ede9a-1bd8-4d99-9fb3-b2c0c71511d5" absoluteBounds="0.765, 13.21, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="d193eda8-54f8-473b-9df6-96a379b31c13" absoluteBounds="3.5, 15.375, 2, 2.3478011067708326">
+      <DataClassMoniker Name="/SolemateDataContext/InventoryTransaction" />
+      <nestedChildShapes>
+        <elementListCompartment Id="7c1883d6-5956-4c5c-ac54-0574bde4b582" absoluteBounds="3.515, 15.835, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="2eca2f33-3230-4e49-b8bd-3a49058e2ce5" absoluteBounds="6.5, 4.5, 2, 1.9631982421875005">
+      <DataClassMoniker Name="/SolemateDataContext/Item" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d0eadf75-1128-45e6-8cdd-c63c2d7dbfe4" absoluteBounds="6.515, 4.96, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="74effb7c-6b9d-4490-9736-fa05dedaeea7" absoluteBounds="6.5, 12.25, 2, 2.5401025390624987">
+      <DataClassMoniker Name="/SolemateDataContext/Notification" />
+      <nestedChildShapes>
+        <elementListCompartment Id="9b75b630-cfc7-41bd-b37d-f43f162d3185" absoluteBounds="6.515, 12.71, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="2803bbc1-b7c8-4d9d-b0d3-f656c490132f" absoluteBounds="9.25, 8.375, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/SolemateDataContext/PurchaseOrderItem" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c962436f-dec7-4923-9777-7421005ca20e" absoluteBounds="9.265, 8.835, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b210dea8-2194-41f2-9ad2-546cd8af6557" absoluteBounds="6.5, 8.25, 2, 2.5401025390624987">
+      <DataClassMoniker Name="/SolemateDataContext/PurchaseOrder" />
+      <nestedChildShapes>
+        <elementListCompartment Id="faf6f79f-a316-465c-9053-06ac4ea0f3bc" absoluteBounds="6.515, 8.71, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="24d1eaa5-5900-4c68-9375-db5f7a9df186" absoluteBounds="6.25, 21.5, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/SolemateDataContext/RequisitionItem" />
+      <nestedChildShapes>
+        <elementListCompartment Id="15448705-9f4c-41fa-a883-478f3e41a2c8" absoluteBounds="6.265, 21.96, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="fc1a4bc4-48f8-49b5-9063-a01814507747" absoluteBounds="3.5, 24.375, 2, 2.5401025390625023">
+      <DataClassMoniker Name="/SolemateDataContext/Requisition" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6f144271-9e9d-45e8-a43b-6e045cce423c" absoluteBounds="3.515, 24.835, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="5e6ea537-ad8b-449a-99c4-329d00c3d8e3" absoluteBounds="3.5, 12.125, 2, 1.7708968098958344">
+      <DataClassMoniker Name="/SolemateDataContext/SolemateAccount" />
+      <nestedChildShapes>
+        <elementListCompartment Id="72abb665-c51e-4c59-90a5-7ef60088ef6c" absoluteBounds="3.515, 12.585, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="2aded6e9-b87b-47b2-aa26-ed909b15b5a2" absoluteBounds="3.5, 9.875, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/SolemateDataContext/SolemateAlert" />
+      <nestedChildShapes>
+        <elementListCompartment Id="41b9aa9d-3213-4e78-a5f5-4e8dc04adcde" absoluteBounds="3.515, 10.335, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="6b97ec07-c745-4af3-8291-4f367ecf07c7" absoluteBounds="6.25, 24.625, 2, 1.9631982421875023">
+      <DataClassMoniker Name="/SolemateDataContext/SolemateRestock" />
+      <nestedChildShapes>
+        <elementListCompartment Id="07ab42c2-e190-4aa2-9fd6-f70881034205" absoluteBounds="6.265, 25.085, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="2e80afd7-a826-4fb0-ae4c-2c4fc4828a4c" absoluteBounds="0.75, 0.75, 2, 1.3862939453125">
+      <DataClassMoniker Name="/SolemateDataContext/SolemateWorkflowLog" />
+      <nestedChildShapes>
+        <elementListCompartment Id="03d77dc0-3ae9-41e7-91c9-688c3ef45201" absoluteBounds="0.765, 1.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(5.65625 : 8.32859537760417); (5.65625 : 18.4175032552083); (8.79166666666667 : 18.4175032552083 : JumpStart); (8.95833333333333 : 18.4175032552083 : JumpEnd); (9.07291666666667 : 18.4175032552083 : JumpStart); (9.23958333333333 : 18.4175032552083 : JumpEnd); (9.25 : 18.4175032552083)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/SolemateDataContext/Supplier/Supplier_Delivery" />
+      <nodes>
+        <classShapeMoniker Id="27961bd4-5d37-4d1f-a5de-b4d82222756a" />
+        <classShapeMoniker Id="38b6d08b-0176-4690-90c7-ce194ef97756" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.25 : 17.5489005533854); (12 : 17.5489005533854)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/SolemateDataContext/Delivery/Delivery_DeliveryItem" />
+      <nodes>
+        <classShapeMoniker Id="38b6d08b-0176-4690-90c7-ce194ef97756" />
+        <classShapeMoniker Id="7a8d0a4d-f252-4556-a56a-618b46977ca7" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(1.75 : 14.3285953776042); (1.75 : 18.0701496809896); (1.93229291666667 : 18.0701496809896 : JumpStart); (2.09895958333333 : 18.0701496809896 : JumpEnd); (2.19791916666667 : 18.0701496809896 : JumpStart); (2.36458583333333 : 18.0701496809896 : JumpEnd); (5.57291666666667 : 18.0701496809896 : JumpStart); (5.73958333333333 : 18.0701496809896 : JumpEnd); (8.79166666666667 : 18.0701496809896 : JumpStart); (8.95833333333333 : 18.0701496809896 : JumpEnd); (9.07291666666667 : 18.0701496809896 : JumpStart); (9.23958333333333 : 18.0701496809896 : JumpEnd); (9.25 : 18.0701496809896)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/SolemateDataContext/Employee/Employee_Delivery" />
+      <nodes>
+        <classShapeMoniker Id="8a33552c-373e-4c36-adde-791596ca8508" />
+        <classShapeMoniker Id="38b6d08b-0176-4690-90c7-ce194ef97756" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.2812525 : 14.3285953776042); (2.2812525 : 18.7648568294271); (8.79166666666667 : 18.7648568294271 : JumpStart); (8.95833333333333 : 18.7648568294271 : JumpEnd); (9.07291666666667 : 18.7648568294271 : JumpStart); (9.23958333333333 : 18.7648568294271 : JumpEnd); (9.25 : 18.7648568294271)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/SolemateDataContext/Employee/Employee_Delivery1" />
+      <nodes>
+        <classShapeMoniker Id="8a33552c-373e-4c36-adde-791596ca8508" />
+        <classShapeMoniker Id="38b6d08b-0176-4690-90c7-ce194ef97756" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(1.2187475 : 14.3285953776042); (1.2187475 : 17.8964728938802); (1.40104041666667 : 17.8964728938802 : JumpStart); (1.56770708333333 : 17.8964728938802 : JumpEnd); (1.66666666666667 : 17.8964728938802 : JumpStart); (1.83333333333333 : 17.8964728938802 : JumpEnd); (1.93229291666667 : 17.8964728938802 : JumpStart); (2.09895958333333 : 17.8964728938802 : JumpEnd); (2.19791916666667 : 17.8964728938802 : JumpStart); (2.36458583333333 : 17.8964728938802 : JumpEnd); (5.57291666666667 : 17.8964728938802 : JumpStart); (5.73958333333333 : 17.8964728938802 : JumpEnd); (8.79166666666667 : 17.8964728938802 : JumpStart); (8.95833333333333 : 17.8964728938802 : JumpEnd); (9.07291666666667 : 17.8964728938802 : JumpStart); (9.23958333333333 : 17.8964728938802 : JumpEnd); (9.25 : 17.8964728938802)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/SolemateDataContext/Employee/Employee_Delivery2" />
+      <nodes>
+        <classShapeMoniker Id="8a33552c-373e-4c36-adde-791596ca8508" />
+        <classShapeMoniker Id="38b6d08b-0176-4690-90c7-ce194ef97756" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.54687875 : 14.3285953776042); (2.54687875 : 16.5489005533854); (3.5 : 16.5489005533854)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/SolemateDataContext/Employee/Employee_InventoryTransaction" />
+      <nodes>
+        <classShapeMoniker Id="8a33552c-373e-4c36-adde-791596ca8508" />
+        <classShapeMoniker Id="d193eda8-54f8-473b-9df6-96a379b31c13" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.5 : 5.48159912109375); (10.1666666666667 : 5.48159912109375 : JumpStart); (10.3333333333333 : 5.48159912109375 : JumpEnd); (13 : 5.48159912109375); (13 : 16.375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/SolemateDataContext/Item/Item_DeliveryItem" />
+      <nodes>
+        <classShapeMoniker Id="2eca2f33-3230-4e49-b8bd-3a49058e2ce5" />
+        <classShapeMoniker Id="7a8d0a4d-f252-4556-a56a-618b46977ca7" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(6.5 : 6.4631982421875); (6.125 : 6.8381982421875); (6.125 : 16.5489005533854); (5.73958333333333 : 16.5489005533854 : JumpStart); (5.57291666666667 : 16.5489005533854 : JumpEnd); (5.5 : 16.5489005533854)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+      <AssociationMoniker Name="/SolemateDataContext/Item/Item_InventoryTransaction" />
+      <nodes>
+        <classShapeMoniker Id="2eca2f33-3230-4e49-b8bd-3a49058e2ce5" />
+        <classShapeMoniker Id="d193eda8-54f8-473b-9df6-96a379b31c13" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 14.14349609375); (5.57291666666667 : 14.14349609375 : JumpStart); (5.73958333333333 : 14.14349609375 : JumpEnd); (6.04166666666667 : 14.14349609375 : JumpStart); (6.20833333333333 : 14.14349609375 : JumpEnd); (6.5 : 14.14349609375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/SolemateDataContext/Employee/Employee_Notification" />
+      <nodes>
+        <classShapeMoniker Id="8a33552c-373e-4c36-adde-791596ca8508" />
+        <classShapeMoniker Id="74effb7c-6b9d-4490-9736-fa05dedaeea7" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.45167512019231 : 6.4631982421875); (8.81607443490112 : 6.82759755689631 : JumpStart); (8.93392556509888 : 6.94544868709407 : JumpEnd); (8.9375 : 6.94902312199519); (8.9375 : 11.8125); (8.93392556509888 : 11.8160744349011 : JumpStart); (8.81607443490112 : 11.9339255650989 : JumpEnd); (8.5 : 12.25)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/SolemateDataContext/Item/Item_Notification" />
+      <nodes>
+        <classShapeMoniker Id="2eca2f33-3230-4e49-b8bd-3a49058e2ce5" />
+        <classShapeMoniker Id="74effb7c-6b9d-4490-9736-fa05dedaeea7" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.5 : 4.95954706054687); (10.25 : 4.95954706054687); (10.25 : 8.375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/SolemateDataContext/Item/Item_PurchaseOrderItem" />
+      <nodes>
+        <classShapeMoniker Id="2eca2f33-3230-4e49-b8bd-3a49058e2ce5" />
+        <classShapeMoniker Id="2803bbc1-b7c8-4d9d-b0d3-f656c490132f" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.5 : 10.728563077524); (8.81607443490112 : 11.0446375124252 : JumpStart); (8.99642556509888 : 11.2249886426229 : JumpEnd); (9.0625 : 11.291063077524); (9.0625 : 16.9794844469401); (9.07291666666667 : 16.9794844469401 : JumpStart); (9.23958333333333 : 16.9794844469401 : JumpEnd); (9.25 : 16.9794844469401)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+      <AssociationMoniker Name="/SolemateDataContext/PurchaseOrder/PurchaseOrder_Delivery" />
+      <nodes>
+        <classShapeMoniker Id="b210dea8-2194-41f2-9ad2-546cd8af6557" />
+        <classShapeMoniker Id="38b6d08b-0176-4690-90c7-ce194ef97756" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.5 : 9.45274983723958); (8.79166666666667 : 9.45274983723958 : JumpStart); (9.02083333333333 : 9.45274983723958 : JumpEnd); (9.07291666666667 : 9.45274983723958 : JumpStart); (9.23958333333333 : 9.45274983723958 : JumpEnd); (9.25 : 9.45274983723958)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/SolemateDataContext/PurchaseOrder/PurchaseOrder_PurchaseOrderItem" />
+      <nodes>
+        <classShapeMoniker Id="b210dea8-2194-41f2-9ad2-546cd8af6557" />
+        <classShapeMoniker Id="2803bbc1-b7c8-4d9d-b0d3-f656c490132f" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(1.75 : 12.75); (1.75 : 9.10179768880208); (5.57291666666667 : 9.10179768880208 : JumpStart); (5.73958333333333 : 9.10179768880208 : JumpEnd); (6.04166666666667 : 9.10179768880208 : JumpStart); (6.20833333333333 : 9.10179768880208 : JumpEnd); (6.5 : 9.10179768880208)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/SolemateDataContext/Employee/Employee_PurchaseOrder" />
+      <nodes>
+        <classShapeMoniker Id="8a33552c-373e-4c36-adde-791596ca8508" />
+        <classShapeMoniker Id="b210dea8-2194-41f2-9ad2-546cd8af6557" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.2812525 : 12.75); (2.2812525 : 9.48840134440104); (5.57291666666667 : 9.48840134440104 : JumpStart); (5.73958333333333 : 9.48840134440104 : JumpEnd); (6.04166666666667 : 9.48840134440104 : JumpStart); (6.20833333333333 : 9.48840134440104 : JumpEnd); (6.5 : 9.48840134440104)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/SolemateDataContext/Employee/Employee_PurchaseOrder1" />
+      <nodes>
+        <classShapeMoniker Id="8a33552c-373e-4c36-adde-791596ca8508" />
+        <classShapeMoniker Id="b210dea8-2194-41f2-9ad2-546cd8af6557" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.75 : 7.4999995); (6.04166666666667 : 7.4999995 : JumpStart); (6.20833333333333 : 7.4999995 : JumpEnd); (7.5 : 7.4999995); (7.5 : 8.25)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/SolemateDataContext/Supplier/Supplier_PurchaseOrder" />
+      <nodes>
+        <classShapeMoniker Id="27961bd4-5d37-4d1f-a5de-b4d82222756a" />
+        <classShapeMoniker Id="b210dea8-2194-41f2-9ad2-546cd8af6557" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.5 : 6.43299419230769); (9.15625 : 7.08924419230769); (9.15625 : 21.125); (8.95833333333333 : 21.125 : JumpStart); (8.79166666666667 : 21.125 : JumpEnd); (8.625 : 21.125); (8.25 : 21.5)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/SolemateDataContext/Item/Item_RequisitionItem" />
+      <nodes>
+        <classShapeMoniker Id="2eca2f33-3230-4e49-b8bd-3a49058e2ce5" />
+        <classShapeMoniker Id="24d1eaa5-5900-4c68-9375-db5f7a9df186" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 26.782900390625); (10.25 : 26.782900390625); (10.25 : 19.0497054036458)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/SolemateDataContext/Requisition/Requisition_Delivery" />
+      <nodes>
+        <classShapeMoniker Id="fc1a4bc4-48f8-49b5-9063-a01814507747" />
+        <classShapeMoniker Id="38b6d08b-0176-4690-90c7-ce194ef97756" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(4.5 : 24.375); (4.5 : 22.5777498372396); (6.25 : 22.5777498372396)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/SolemateDataContext/Requisition/Requisition_RequisitionItem" />
+      <nodes>
+        <classShapeMoniker Id="fc1a4bc4-48f8-49b5-9063-a01814507747" />
+        <classShapeMoniker Id="24d1eaa5-5900-4c68-9375-db5f7a9df186" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.01562625 : 14.3285953776042); (2.01562625 : 25.6450512695313); (3.5 : 25.6450512695313)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/SolemateDataContext/Employee/Employee_Requisition" />
+      <nodes>
+        <classShapeMoniker Id="8a33552c-373e-4c36-adde-791596ca8508" />
+        <classShapeMoniker Id="fc1a4bc4-48f8-49b5-9063-a01814507747" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(1.48437375 : 14.3285953776042); (1.48437375 : 24.9787731347656); (1.93229291666667 : 24.9787731347656 : JumpStart); (2.09895958333333 : 24.9787731347656 : JumpEnd); (3.5 : 24.9787731347656)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/SolemateDataContext/Employee/Employee_Requisition1" />
+      <nodes>
+        <classShapeMoniker Id="8a33552c-373e-4c36-adde-791596ca8508" />
+        <classShapeMoniker Id="fc1a4bc4-48f8-49b5-9063-a01814507747" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 13.3229484049479); (3.5 : 13.3229484049479)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/SolemateDataContext/Employee/Employee_SolemateAccount" />
+      <nodes>
+        <classShapeMoniker Id="8a33552c-373e-4c36-adde-791596ca8508" />
+        <classShapeMoniker Id="5e6ea537-ad8b-449a-99c4-329d00c3d8e3" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(1.2187475 : 12.75); (1.2187475 : 10.6642976888021); (1.66666666666667 : 10.6642976888021 : JumpStart); (1.83333333333333 : 10.6642976888021 : JumpEnd); (2.19791916666667 : 10.6642976888021 : JumpStart); (2.36458583333333 : 10.6642976888021 : JumpEnd); (3.5 : 10.6642976888021)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/SolemateDataContext/Employee/Employee_SolemateAlert" />
+      <nodes>
+        <classShapeMoniker Id="8a33552c-373e-4c36-adde-791596ca8508" />
+        <classShapeMoniker Id="2aded6e9-b87b-47b2-aa26-ed909b15b5a2" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.5 : 6.41487236237981); (8.875 : 6.78987236237981); (8.875 : 24.25); (8.62650915249399 : 24.25); (8.25 : 24.626509152494)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/SolemateDataContext/Item/Item_SolemateRestock" />
+      <nodes>
+        <classShapeMoniker Id="2eca2f33-3230-4e49-b8bd-3a49058e2ce5" />
+        <classShapeMoniker Id="6b97ec07-c745-4af3-8291-4f367ecf07c7" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 25.6065991210938); (6.25 : 25.6065991210938)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/SolemateDataContext/Requisition/Requisition_SolemateRestock" />
+      <nodes>
+        <classShapeMoniker Id="fc1a4bc4-48f8-49b5-9063-a01814507747" />
+        <classShapeMoniker Id="6b97ec07-c745-4af3-8291-4f367ecf07c7" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>
