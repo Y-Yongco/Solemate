@@ -273,7 +273,10 @@ namespace SolemateSystem
 
             db.SubmitChanges();
 
-            Log(db, "Account created: " + username);
+            Log(
+                db,
+                "UserManagement",
+                "Account created: " + username);
         }
 
         // =================================================
@@ -366,11 +369,21 @@ namespace SolemateSystem
 
         private static void Log(
             SolemateDataContext db,
-            string description)
+            string moduleName,
+            string description = "")
         {
+            if (string.IsNullOrWhiteSpace(description))
+            {
+                description = moduleName;
+                moduleName = "Requisition";
+            }
+
             db.SolemateWorkflowLogs.InsertOnSubmit(
                 new SolemateWorkflowLog
                 {
+                    ModuleName = string.IsNullOrWhiteSpace(moduleName)
+                        ? "Requisition"
+                        : moduleName.Trim(),
                     Description = description,
                     CreatedAt = DateTime.Now
                 });
@@ -505,6 +518,7 @@ namespace SolemateSystem
 
                 Log(
                     db,
+                    "Requisition",
                     reference + " created.");
 
                 NotifyAdmin(
@@ -590,6 +604,7 @@ namespace SolemateSystem
 
                     Log(
                         db,
+                        "Requisition",
                         request.RequisitionNumber +
                         " returned for revision.");
 
@@ -608,6 +623,7 @@ namespace SolemateSystem
 
                 Log(
                     db,
+                    "Requisition",
                     request.RequisitionNumber +
                     " approved.");
 
@@ -683,6 +699,7 @@ namespace SolemateSystem
 
                     Log(
                         db,
+                        "Requisition",
                         request.RequisitionNumber +
                         " released and completed.");
                 }
@@ -748,6 +765,7 @@ namespace SolemateSystem
 
                     Log(
                         db,
+                        "Requisition",
                         request.RequisitionNumber +
                         " stock unavailable. Restock initiated.");
                 }
@@ -827,6 +845,7 @@ namespace SolemateSystem
 
                 Log(
                     db,
+                    "Requisition",
                     request.RequisitionNumber +
                     " resubmitted.");
             });
@@ -1304,6 +1323,7 @@ namespace SolemateSystem
 
                 Log(
                     db,
+                    "Requisition",
                     request.RequisitionNumber +
                     " restock synchronized and closed by " +
                     user.FullName + ".");
@@ -1377,6 +1397,7 @@ namespace SolemateSystem
                     .Select(x => new
                     {
                         ID = x.LogId,
+                        Module = x.ModuleName,
                         x.Description,
                         Date = x.CreatedAt
                     })

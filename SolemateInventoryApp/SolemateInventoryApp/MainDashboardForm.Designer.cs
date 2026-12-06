@@ -104,7 +104,7 @@
             this.btnLogout.Name = "btnLogout";
             this.btnLogout.Size = new System.Drawing.Size(120, 38);
             this.btnLogout.TabIndex = 6;
-            this.btnLogout.Text = "Sign Out";
+            this.btnLogout.Text = "Back";
             this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
             // 
             // btnNotifications
@@ -183,6 +183,7 @@
             this.pnlCard.ResumeLayout(false);
             this.pnlCard.PerformLayout();
             this.ResumeLayout(false);
+
         }
     }
 }

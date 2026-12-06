@@ -3,6 +3,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using SolemateInventoryApp;
 
 namespace SolemateSystem
 {
@@ -298,8 +299,11 @@ namespace SolemateSystem
                 }
             }
 
-            selected.BackColor =
-                Theme.DarkRed;
+            if (selected != null)
+            {
+                selected.BackColor =
+                    Theme.DarkRed;
+            }
         }
 
         // ==========================================
@@ -480,14 +484,28 @@ namespace SolemateSystem
         private void btnInventory_Click(
             object sender, EventArgs e)
         {
-            MessageBox.Show(
-                "The Inventory module will be connected " +
-                "during system integration.",
-                "Inventory Module",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
-        }
+            Execute(() =>
+            {
+                if (currentUser == null)
+                {
+                    throw new UnauthorizedAccessException(
+                        "Active user session is required.");
+                }
 
+                SessionContext.SignIn(
+                    currentUser.EmployeeId,
+                    currentUser.FullName,
+                    currentUser.Role);
+
+                // Replace MainDashboardForm with your actual form class in SolemateInventoryApp if needed
+                using (var inventoryForm = new MainDashboardForm())
+                {
+                    inventoryForm.ShowDialog(this);
+                }
+
+                ShowDashboard();
+            });
+        }
 
         // ==========================================
         // PURCHASING MODULE
@@ -496,15 +514,12 @@ namespace SolemateSystem
         private void btnPurchasing_Click(
             object sender, EventArgs e)
         {
-            MessageBox.Show(
-                "The Purchasing module has not yet " +
-                "been connected to this dashboard.",
-
-                "Purchasing Module",
-
-                MessageBoxButtons.OK,
-
-                MessageBoxIcon.Information);
+            Execute(() =>
+            {
+                SetActiveButton(btnPurchasing);
+                PurchasingIntegration.OpenPurchasing(this, currentUser);
+                ShowDashboard();
+            });
         }
 
         // ==========================================
@@ -514,15 +529,12 @@ namespace SolemateSystem
         private void btnDelivery_Click(
             object sender, EventArgs e)
         {
-            MessageBox.Show(
-                "The Delivery module has not yet " +
-                "been connected to this dashboard.",
-
-                "Delivery Module",
-
-                MessageBoxButtons.OK,
-
-                MessageBoxIcon.Information);
+            Execute(() =>
+            {
+                SetActiveButton(btnDelivery);
+                DeliveryIntegration.OpenDelivery(this, currentUser);
+                ShowDashboard();
+            });
         }
 
         // ==========================================
@@ -550,7 +562,6 @@ namespace SolemateSystem
             });
         }
 
-
         // ==========================================
         // NOTIFICATIONS
         // ==========================================
@@ -569,7 +580,6 @@ namespace SolemateSystem
                 ShowDashboard();
             });
         }
-
 
         // ==========================================
         // WORKFLOW HISTORY
@@ -596,7 +606,6 @@ namespace SolemateSystem
             });
         }
 
-
         // ==========================================
         // REFRESH CURRENT PAGE
         // ==========================================
@@ -618,6 +627,10 @@ namespace SolemateSystem
                     btnInventory_Click(sender, e);
                     break;
 
+                case "Purchasing":
+                    btnPurchasing_Click(sender, e);
+                    break;
+
                 case "Restock Management":
                     btnRestocks_Click(sender, e);
                     break;
@@ -628,6 +641,10 @@ namespace SolemateSystem
 
                 case "Workflow History":
                     btnHistory_Click(sender, e);
+                    break;
+
+                case "Delivery":
+                    btnDelivery_Click(sender, e);
                     break;
 
                 default:

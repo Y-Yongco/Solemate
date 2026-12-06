@@ -25,6 +25,8 @@ namespace SolemateSystem
         private Button btnNewRequisition;
         private Button btnMyRequests;
         private Button btnInventory;
+        private Button btnPurchasing;
+        private Button btnDelivery;
         private Button btnNotifications;
         private Button btnLogout;
 
@@ -82,6 +84,8 @@ namespace SolemateSystem
             this.btnNewRequisition = new Button();
             this.btnMyRequests = new Button();
             this.btnInventory = new Button();
+            this.btnPurchasing = new Button();
+            this.btnDelivery = new Button();
             this.btnNotifications = new Button();
             this.btnLogout = new Button();
 
@@ -238,7 +242,7 @@ namespace SolemateSystem
                 this.btnNewRequisition,
                 "btnNewRequisition",
                 "New Requisition",
-                240);
+                238);
 
             this.btnNewRequisition.Click +=
                 this.btnNewRequisition_Click;
@@ -251,7 +255,7 @@ namespace SolemateSystem
                 this.btnMyRequests,
                 "btnMyRequests",
                 "My Requisitions",
-                290);
+                286);
 
             this.btnMyRequests.Click +=
                 this.btnMyRequests_Click;
@@ -264,10 +268,36 @@ namespace SolemateSystem
                 this.btnInventory,
                 "btnInventory",
                 "Inventory",
-                340);
+                334);
 
             this.btnInventory.Click +=
                 this.btnInventory_Click;
+
+            // ==========================================
+            // PURCHASING BUTTON
+            // ==========================================
+
+            ConfigureNavigationButton(
+                this.btnPurchasing,
+                "btnPurchasing",
+                "Purchasing",
+                382);
+
+            this.btnPurchasing.Click +=
+                this.btnPurchasing_Click;
+
+            // ==========================================
+            // DELIVERY BUTTON
+            // ==========================================
+
+            ConfigureNavigationButton(
+                this.btnDelivery,
+                "btnDelivery",
+                "Delivery",
+                430);
+
+            this.btnDelivery.Click +=
+                this.btnDelivery_Click;
 
             // ==========================================
             // NOTIFICATIONS BUTTON
@@ -277,7 +307,7 @@ namespace SolemateSystem
                 this.btnNotifications,
                 "btnNotifications",
                 "Notifications",
-                390);
+                478);
 
             this.btnNotifications.Click +=
                 this.btnNotifications_Click;
@@ -290,7 +320,7 @@ namespace SolemateSystem
                 this.btnLogout,
                 "btnLogout",
                 "Logout",
-                450);
+                526);
 
             this.btnLogout.Dock =
                 DockStyle.Bottom;
@@ -333,6 +363,8 @@ namespace SolemateSystem
                     this.btnNewRequisition,
                     this.btnMyRequests,
                     this.btnInventory,
+                    this.btnPurchasing,
+                    this.btnDelivery,
                     this.btnNotifications,
                     this.btnLogout
                 });

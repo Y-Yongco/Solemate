@@ -33,6 +33,9 @@ namespace SolemateSystem
     partial void InsertDelivery(Delivery instance);
     partial void UpdateDelivery(Delivery instance);
     partial void DeleteDelivery(Delivery instance);
+    partial void InsertSupplier(Supplier instance);
+    partial void UpdateSupplier(Supplier instance);
+    partial void DeleteSupplier(Supplier instance);
     partial void InsertDeliveryItem(DeliveryItem instance);
     partial void UpdateDeliveryItem(DeliveryItem instance);
     partial void DeleteDeliveryItem(DeliveryItem instance);
@@ -45,6 +48,15 @@ namespace SolemateSystem
     partial void InsertItem(Item instance);
     partial void UpdateItem(Item instance);
     partial void DeleteItem(Item instance);
+    partial void InsertNotification(Notification instance);
+    partial void UpdateNotification(Notification instance);
+    partial void DeleteNotification(Notification instance);
+    partial void InsertPurchaseEstimate(PurchaseEstimate instance);
+    partial void UpdatePurchaseEstimate(PurchaseEstimate instance);
+    partial void DeletePurchaseEstimate(PurchaseEstimate instance);
+    partial void InsertPurchaseFollowUp(PurchaseFollowUp instance);
+    partial void UpdatePurchaseFollowUp(PurchaseFollowUp instance);
+    partial void DeletePurchaseFollowUp(PurchaseFollowUp instance);
     partial void InsertPurchaseOrderItem(PurchaseOrderItem instance);
     partial void UpdatePurchaseOrderItem(PurchaseOrderItem instance);
     partial void DeletePurchaseOrderItem(PurchaseOrderItem instance);
@@ -69,13 +81,10 @@ namespace SolemateSystem
     partial void InsertSolemateWorkflowLog(SolemateWorkflowLog instance);
     partial void UpdateSolemateWorkflowLog(SolemateWorkflowLog instance);
     partial void DeleteSolemateWorkflowLog(SolemateWorkflowLog instance);
-    partial void InsertSupplier(Supplier instance);
-    partial void UpdateSupplier(Supplier instance);
-    partial void DeleteSupplier(Supplier instance);
     #endregion
 		
 		public SolemateDataContext() : 
-				base(global::SolemateSystem.Properties.Settings.Default.SolemateDBConnectionString, mappingSource)
+				base(global::SolemateSystem.Properties.Settings.Default.SolemateDBConnectionString1, mappingSource)
 		{
 			OnCreated();
 		}
@@ -112,6 +121,14 @@ namespace SolemateSystem
 			}
 		}
 		
+		public System.Data.Linq.Table<Supplier> Suppliers
+		{
+			get
+			{
+				return this.GetTable<Supplier>();
+			}
+		}
+		
 		public System.Data.Linq.Table<DeliveryItem> DeliveryItems
 		{
 			get
@@ -141,6 +158,30 @@ namespace SolemateSystem
 			get
 			{
 				return this.GetTable<Item>();
+			}
+		}
+		
+		public System.Data.Linq.Table<Notification> Notifications
+		{
+			get
+			{
+				return this.GetTable<Notification>();
+			}
+		}
+		
+		public System.Data.Linq.Table<PurchaseEstimate> PurchaseEstimates
+		{
+			get
+			{
+				return this.GetTable<PurchaseEstimate>();
+			}
+		}
+		
+		public System.Data.Linq.Table<PurchaseFollowUp> PurchaseFollowUps
+		{
+			get
+			{
+				return this.GetTable<PurchaseFollowUp>();
 			}
 		}
 		
@@ -208,12 +249,61 @@ namespace SolemateSystem
 			}
 		}
 		
-		public System.Data.Linq.Table<Supplier> Suppliers
+		public System.Data.Linq.Table<vw_PurchasingNeed> vw_PurchasingNeeds
 		{
 			get
 			{
-				return this.GetTable<Supplier>();
+				return this.GetTable<vw_PurchasingNeed>();
 			}
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.usp_AddPurchaseOrderItem")]
+		public int usp_AddPurchaseOrderItem([global::System.Data.Linq.Mapping.ParameterAttribute(Name="PurchaseOrderId", DbType="Int")] System.Nullable<int> purchaseOrderId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="ItemId", DbType="Int")] System.Nullable<int> itemId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="QtyOrdered", DbType="Int")] System.Nullable<int> qtyOrdered, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="UnitCost", DbType="Decimal(12,2)")] System.Nullable<decimal> unitCost, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="PerformedById", DbType="Int")] System.Nullable<int> performedById)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), purchaseOrderId, itemId, qtyOrdered, unitCost, performedById);
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.usp_ValidatePurchaseBudget")]
+		public int usp_ValidatePurchaseBudget([global::System.Data.Linq.Mapping.ParameterAttribute(Name="PurchaseOrderId", DbType="Int")] System.Nullable<int> purchaseOrderId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="ReviewerId", DbType="Int")] System.Nullable<int> reviewerId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="BudgetValidated", DbType="Bit")] System.Nullable<bool> budgetValidated)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), purchaseOrderId, reviewerId, budgetValidated);
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.usp_CancelPurchaseOrder")]
+		public int usp_CancelPurchaseOrder([global::System.Data.Linq.Mapping.ParameterAttribute(Name="PurchaseOrderId", DbType="Int")] System.Nullable<int> purchaseOrderId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="ReviewerId", DbType="Int")] System.Nullable<int> reviewerId)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), purchaseOrderId, reviewerId);
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.usp_CreateDelivery")]
+		public ISingleResult<usp_CreateDeliveryResult> usp_CreateDelivery([global::System.Data.Linq.Mapping.ParameterAttribute(Name="ReceivingNumber", DbType="NVarChar(40)")] string receivingNumber, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="DeliverySourceType", DbType="NVarChar(30)")] string deliverySourceType, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="PurchaseOrderId", DbType="Int")] System.Nullable<int> purchaseOrderId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="RequisitionId", DbType="Int")] System.Nullable<int> requisitionId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="SupplierId", DbType="Int")] System.Nullable<int> supplierId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="DriverId", DbType="Int")] System.Nullable<int> driverId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="ReceivedById", DbType="Int")] System.Nullable<int> receivedById, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="DateReceived", DbType="Date")] System.Nullable<System.DateTime> dateReceived)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), receivingNumber, deliverySourceType, purchaseOrderId, requisitionId, supplierId, driverId, receivedById, dateReceived);
+			return ((ISingleResult<usp_CreateDeliveryResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.usp_CreateDeliveryHeader")]
+		public ISingleResult<usp_CreateDeliveryHeaderResult> usp_CreateDeliveryHeader([global::System.Data.Linq.Mapping.ParameterAttribute(Name="ReceivingNumber", DbType="NVarChar(40)")] string receivingNumber, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="DeliverySourceType", DbType="NVarChar(30)")] string deliverySourceType, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="PurchaseOrderId", DbType="Int")] System.Nullable<int> purchaseOrderId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="RequisitionId", DbType="Int")] System.Nullable<int> requisitionId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="SupplierId", DbType="Int")] System.Nullable<int> supplierId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="ReceivedById", DbType="Int")] System.Nullable<int> receivedById, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="DateReceived", DbType="Date")] System.Nullable<System.DateTime> dateReceived)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), receivingNumber, deliverySourceType, purchaseOrderId, requisitionId, supplierId, receivedById, dateReceived);
+			return ((ISingleResult<usp_CreateDeliveryHeaderResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.usp_CreateDraftFromEstimate")]
+		public ISingleResult<usp_CreateDraftFromEstimateResult> usp_CreateDraftFromEstimate([global::System.Data.Linq.Mapping.ParameterAttribute(Name="EstimateId", DbType="Int")] System.Nullable<int> estimateId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="PoNumber", DbType="NVarChar(40)")] string poNumber, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="ActorId", DbType="Int")] System.Nullable<int> actorId)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), estimateId, poNumber, actorId);
+			return ((ISingleResult<usp_CreateDraftFromEstimateResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.usp_CreatePurchaseOrder")]
+		public ISingleResult<usp_CreatePurchaseOrderResult> usp_CreatePurchaseOrder([global::System.Data.Linq.Mapping.ParameterAttribute(Name="PoNumber", DbType="NVarChar(40)")] string poNumber, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="OrderDate", DbType="Date")] System.Nullable<System.DateTime> orderDate, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="SupplierId", DbType="Int")] System.Nullable<int> supplierId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="PreparedById", DbType="Int")] System.Nullable<int> preparedById, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="ItemId", DbType="Int")] System.Nullable<int> itemId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="QtyOrdered", DbType="Int")] System.Nullable<int> qtyOrdered, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="UnitCost", DbType="Decimal(12,2)")] System.Nullable<decimal> unitCost, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="RequisitionId", DbType="Int")] System.Nullable<int> requisitionId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="ReturnCreatedId", DbType="Bit")] System.Nullable<bool> returnCreatedId)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), poNumber, orderDate, supplierId, preparedById, itemId, qtyOrdered, unitCost, requisitionId, returnCreatedId);
+			return ((ISingleResult<usp_CreatePurchaseOrderResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.usp_CreateRequisition")]
@@ -221,6 +311,34 @@ namespace SolemateSystem
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), requisitionNumber, requestedById, reason, itemId, sizeColorSpec, qtyRequested);
 			return ((ISingleResult<usp_CreateRequisitionResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.usp_FinalizeDelivery")]
+		public int usp_FinalizeDelivery([global::System.Data.Linq.Mapping.ParameterAttribute(Name="DeliveryId", DbType="Int")] System.Nullable<int> deliveryId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="FinalShipmentStatus", DbType="NVarChar(30)")] string finalShipmentStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="AdminId", DbType="Int")] System.Nullable<int> adminId)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), deliveryId, finalShipmentStatus, adminId);
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.usp_FulfillRequisitionStock")]
+		public int usp_FulfillRequisitionStock([global::System.Data.Linq.Mapping.ParameterAttribute(Name="RequisitionId", DbType="Int")] System.Nullable<int> requisitionId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="ActorId", DbType="Int")] System.Nullable<int> actorId)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), requisitionId, actorId);
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.usp_LogDeliveryDiscrepancy")]
+		public int usp_LogDeliveryDiscrepancy([global::System.Data.Linq.Mapping.ParameterAttribute(Name="DeliveryId", DbType="Int")] System.Nullable<int> deliveryId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="ItemId", DbType="Int")] System.Nullable<int> itemId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="DiscrepancyNotes", DbType="NVarChar(255)")] string discrepancyNotes, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="PerformedById", DbType="Int")] System.Nullable<int> performedById)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), deliveryId, itemId, discrepancyNotes, performedById);
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.usp_MarkPurchaseOrderIssued")]
+		public int usp_MarkPurchaseOrderIssued([global::System.Data.Linq.Mapping.ParameterAttribute(Name="PurchaseOrderId", DbType="Int")] System.Nullable<int> purchaseOrderId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="ActorId", DbType="Int")] System.Nullable<int> actorId)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), purchaseOrderId, actorId);
+			return ((int)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.usp_ProcessInventoryTransaction")]
@@ -237,10 +355,52 @@ namespace SolemateSystem
 			return ((int)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.usp_ReviewRequisition")]
-		public int usp_ReviewRequisition([global::System.Data.Linq.Mapping.ParameterAttribute(Name="RequisitionId", DbType="Int")] System.Nullable<int> requisitionId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="ReviewerId", DbType="Int")] System.Nullable<int> reviewerId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="IsApproved", DbType="Bit")] System.Nullable<bool> isApproved)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.usp_RecordPurchaseEstimate")]
+		public int usp_RecordPurchaseEstimate([global::System.Data.Linq.Mapping.ParameterAttribute(Name="SupplierId", DbType="Int")] System.Nullable<int> supplierId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="ItemId", DbType="Int")] System.Nullable<int> itemId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="RequisitionId", DbType="Int")] System.Nullable<int> requisitionId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="Qty", DbType="Int")] System.Nullable<int> qty, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="UnitCost", DbType="Decimal(12,2)")] System.Nullable<decimal> unitCost, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="VendorReference", DbType="NVarChar(80)")] string vendorReference, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="ActorId", DbType="Int")] System.Nullable<int> actorId)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), requisitionId, reviewerId, isApproved);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), supplierId, itemId, requisitionId, qty, unitCost, vendorReference, actorId);
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.usp_RecordPurchaseFollowUp")]
+		public int usp_RecordPurchaseFollowUp([global::System.Data.Linq.Mapping.ParameterAttribute(Name="DeliveryItemId", DbType="Int")] System.Nullable<int> deliveryItemId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="ActionType", DbType="NVarChar(30)")] string actionType, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="Notes", DbType="NVarChar(255)")] string notes, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="ActorId", DbType="Int")] System.Nullable<int> actorId)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), deliveryItemId, actionType, notes, actorId);
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.usp_ReviewPurchaseOrder")]
+		public int usp_ReviewPurchaseOrder([global::System.Data.Linq.Mapping.ParameterAttribute(Name="PurchaseOrderId", DbType="Int")] System.Nullable<int> purchaseOrderId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="ReviewerId", DbType="Int")] System.Nullable<int> reviewerId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="IsApproved", DbType="Bit")] System.Nullable<bool> isApproved)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), purchaseOrderId, reviewerId, isApproved);
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.usp_ReviewPurchasingDraft")]
+		public int usp_ReviewPurchasingDraft([global::System.Data.Linq.Mapping.ParameterAttribute(Name="PurchaseOrderId", DbType="Int")] System.Nullable<int> purchaseOrderId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="ActorId", DbType="Int")] System.Nullable<int> actorId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="Approve", DbType="Bit")] System.Nullable<bool> approve, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="AvailableBudget", DbType="Decimal(18,2)")] System.Nullable<decimal> availableBudget, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="ApprovalLimit", DbType="Decimal(18,2)")] System.Nullable<decimal> approvalLimit, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="Notes", DbType="NVarChar(255)")] string notes)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), purchaseOrderId, actorId, approve, availableBudget, approvalLimit, notes);
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.usp_ReviewRequisition")]
+		public int usp_ReviewRequisition([global::System.Data.Linq.Mapping.ParameterAttribute(Name="RequisitionId", DbType="Int")] System.Nullable<int> requisitionId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="ReviewerId", DbType="Int")] System.Nullable<int> reviewerId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="IsApproved", DbType="Bit")] System.Nullable<bool> isApproved, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="Remarks", DbType="NVarChar(255)")] string remarks)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), requisitionId, reviewerId, isApproved, remarks);
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.usp_SaveEmployeeAccount")]
+		public ISingleResult<usp_SaveEmployeeAccountResult> usp_SaveEmployeeAccount([global::System.Data.Linq.Mapping.ParameterAttribute(Name="ActorId", DbType="Int")] System.Nullable<int> actorId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="EmployeeId", DbType="Int")] System.Nullable<int> employeeId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="FullName", DbType="NVarChar(120)")] string fullName, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="RoleName", DbType="NVarChar(20)")] string roleName, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="IsActive", DbType="Bit")] System.Nullable<bool> isActive, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="Username", DbType="NVarChar(50)")] string username, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="PasswordHash", DbType="NVarChar(255)")] string passwordHash, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="PasswordSalt", DbType="NVarChar(255)")] string passwordSalt)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), actorId, employeeId, fullName, roleName, isActive, username, passwordHash, passwordSalt);
+			return ((ISingleResult<usp_SaveEmployeeAccountResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.usp_SavePurchasingSupplier")]
+		public int usp_SavePurchasingSupplier([global::System.Data.Linq.Mapping.ParameterAttribute(Name="ActorId", DbType="Int")] System.Nullable<int> actorId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="SupplierId", DbType="Int")] System.Nullable<int> supplierId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="Name", DbType="NVarChar(120)")] string name, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="Address", DbType="NVarChar(255)")] string address, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="Contact", DbType="NVarChar(120)")] string contact)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), actorId, supplierId, name, address, contact);
 			return ((int)(result.ReturnValue));
 		}
 	}
@@ -275,6 +435,8 @@ namespace SolemateSystem
 		
 		private EntitySet<DeliveryItem> _DeliveryItems;
 		
+		private EntityRef<Supplier> _Supplier;
+		
 		private EntityRef<Employee> _Employee;
 		
 		private EntityRef<Employee> _Employee1;
@@ -284,8 +446,6 @@ namespace SolemateSystem
 		private EntityRef<PurchaseOrder> _PurchaseOrder;
 		
 		private EntityRef<Requisition> _Requisition;
-		
-		private EntityRef<Supplier> _Supplier;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -318,12 +478,12 @@ namespace SolemateSystem
 		public Delivery()
 		{
 			this._DeliveryItems = new EntitySet<DeliveryItem>(new Action<DeliveryItem>(this.attach_DeliveryItems), new Action<DeliveryItem>(this.detach_DeliveryItems));
+			this._Supplier = default(EntityRef<Supplier>);
 			this._Employee = default(EntityRef<Employee>);
 			this._Employee1 = default(EntityRef<Employee>);
 			this._Employee2 = default(EntityRef<Employee>);
 			this._PurchaseOrder = default(EntityRef<PurchaseOrder>);
 			this._Requisition = default(EntityRef<Requisition>);
-			this._Supplier = default(EntityRef<Supplier>);
 			OnCreated();
 		}
 		
@@ -584,6 +744,40 @@ namespace SolemateSystem
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Supplier_Delivery", Storage="_Supplier", ThisKey="SupplierId", OtherKey="SupplierId", IsForeignKey=true)]
+		public Supplier Supplier
+		{
+			get
+			{
+				return this._Supplier.Entity;
+			}
+			set
+			{
+				Supplier previousValue = this._Supplier.Entity;
+				if (((previousValue != value) 
+							|| (this._Supplier.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._Supplier.Entity = null;
+						previousValue.Deliveries.Remove(this);
+					}
+					this._Supplier.Entity = value;
+					if ((value != null))
+					{
+						value.Deliveries.Add(this);
+						this._SupplierId = value.SupplierId;
+					}
+					else
+					{
+						this._SupplierId = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("Supplier");
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Employee_Delivery", Storage="_Employee", ThisKey="CheckedById", OtherKey="EmployeeId", IsForeignKey=true)]
 		public Employee Employee
 		{
@@ -754,40 +948,6 @@ namespace SolemateSystem
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Supplier_Delivery", Storage="_Supplier", ThisKey="SupplierId", OtherKey="SupplierId", IsForeignKey=true)]
-		public Supplier Supplier
-		{
-			get
-			{
-				return this._Supplier.Entity;
-			}
-			set
-			{
-				Supplier previousValue = this._Supplier.Entity;
-				if (((previousValue != value) 
-							|| (this._Supplier.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._Supplier.Entity = null;
-						previousValue.Deliveries.Remove(this);
-					}
-					this._Supplier.Entity = value;
-					if ((value != null))
-					{
-						value.Deliveries.Add(this);
-						this._SupplierId = value.SupplierId;
-					}
-					else
-					{
-						this._SupplierId = default(Nullable<int>);
-					}
-					this.SendPropertyChanged("Supplier");
-				}
-			}
-		}
-		
 		public event PropertyChangingEventHandler PropertyChanging;
 		
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -821,6 +981,224 @@ namespace SolemateSystem
 		}
 	}
 	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Suppliers")]
+	public partial class Supplier : INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private int _SupplierId;
+		
+		private string _SupplierName;
+		
+		private string _Address;
+		
+		private string _ContactInfo;
+		
+		private EntitySet<Delivery> _Deliveries;
+		
+		private EntitySet<PurchaseEstimate> _PurchaseEstimates;
+		
+		private EntitySet<PurchaseOrder> _PurchaseOrders;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnSupplierIdChanging(int value);
+    partial void OnSupplierIdChanged();
+    partial void OnSupplierNameChanging(string value);
+    partial void OnSupplierNameChanged();
+    partial void OnAddressChanging(string value);
+    partial void OnAddressChanged();
+    partial void OnContactInfoChanging(string value);
+    partial void OnContactInfoChanged();
+    #endregion
+		
+		public Supplier()
+		{
+			this._Deliveries = new EntitySet<Delivery>(new Action<Delivery>(this.attach_Deliveries), new Action<Delivery>(this.detach_Deliveries));
+			this._PurchaseEstimates = new EntitySet<PurchaseEstimate>(new Action<PurchaseEstimate>(this.attach_PurchaseEstimates), new Action<PurchaseEstimate>(this.detach_PurchaseEstimates));
+			this._PurchaseOrders = new EntitySet<PurchaseOrder>(new Action<PurchaseOrder>(this.attach_PurchaseOrders), new Action<PurchaseOrder>(this.detach_PurchaseOrders));
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SupplierId", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
+		public int SupplierId
+		{
+			get
+			{
+				return this._SupplierId;
+			}
+			set
+			{
+				if ((this._SupplierId != value))
+				{
+					this.OnSupplierIdChanging(value);
+					this.SendPropertyChanging();
+					this._SupplierId = value;
+					this.SendPropertyChanged("SupplierId");
+					this.OnSupplierIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SupplierName", DbType="NVarChar(120) NOT NULL", CanBeNull=false)]
+		public string SupplierName
+		{
+			get
+			{
+				return this._SupplierName;
+			}
+			set
+			{
+				if ((this._SupplierName != value))
+				{
+					this.OnSupplierNameChanging(value);
+					this.SendPropertyChanging();
+					this._SupplierName = value;
+					this.SendPropertyChanged("SupplierName");
+					this.OnSupplierNameChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Address", DbType="NVarChar(255)")]
+		public string Address
+		{
+			get
+			{
+				return this._Address;
+			}
+			set
+			{
+				if ((this._Address != value))
+				{
+					this.OnAddressChanging(value);
+					this.SendPropertyChanging();
+					this._Address = value;
+					this.SendPropertyChanged("Address");
+					this.OnAddressChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ContactInfo", DbType="NVarChar(120)")]
+		public string ContactInfo
+		{
+			get
+			{
+				return this._ContactInfo;
+			}
+			set
+			{
+				if ((this._ContactInfo != value))
+				{
+					this.OnContactInfoChanging(value);
+					this.SendPropertyChanging();
+					this._ContactInfo = value;
+					this.SendPropertyChanged("ContactInfo");
+					this.OnContactInfoChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Supplier_Delivery", Storage="_Deliveries", ThisKey="SupplierId", OtherKey="SupplierId")]
+		public EntitySet<Delivery> Deliveries
+		{
+			get
+			{
+				return this._Deliveries;
+			}
+			set
+			{
+				this._Deliveries.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Supplier_PurchaseEstimate", Storage="_PurchaseEstimates", ThisKey="SupplierId", OtherKey="SupplierId")]
+		public EntitySet<PurchaseEstimate> PurchaseEstimates
+		{
+			get
+			{
+				return this._PurchaseEstimates;
+			}
+			set
+			{
+				this._PurchaseEstimates.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Supplier_PurchaseOrder", Storage="_PurchaseOrders", ThisKey="SupplierId", OtherKey="SupplierId")]
+		public EntitySet<PurchaseOrder> PurchaseOrders
+		{
+			get
+			{
+				return this._PurchaseOrders;
+			}
+			set
+			{
+				this._PurchaseOrders.Assign(value);
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
+		}
+		
+		private void attach_Deliveries(Delivery entity)
+		{
+			this.SendPropertyChanging();
+			entity.Supplier = this;
+		}
+		
+		private void detach_Deliveries(Delivery entity)
+		{
+			this.SendPropertyChanging();
+			entity.Supplier = null;
+		}
+		
+		private void attach_PurchaseEstimates(PurchaseEstimate entity)
+		{
+			this.SendPropertyChanging();
+			entity.Supplier = this;
+		}
+		
+		private void detach_PurchaseEstimates(PurchaseEstimate entity)
+		{
+			this.SendPropertyChanging();
+			entity.Supplier = null;
+		}
+		
+		private void attach_PurchaseOrders(PurchaseOrder entity)
+		{
+			this.SendPropertyChanging();
+			entity.Supplier = this;
+		}
+		
+		private void detach_PurchaseOrders(PurchaseOrder entity)
+		{
+			this.SendPropertyChanging();
+			entity.Supplier = null;
+		}
+	}
+	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.DeliveryItems")]
 	public partial class DeliveryItem : INotifyPropertyChanging, INotifyPropertyChanged
 	{
@@ -842,6 +1220,8 @@ namespace SolemateSystem
 		private string _ConditionStatus;
 		
 		private string _VarianceNotes;
+		
+		private EntitySet<PurchaseFollowUp> _PurchaseFollowUps;
 		
 		private EntityRef<Delivery> _Delivery;
 		
@@ -871,6 +1251,7 @@ namespace SolemateSystem
 		
 		public DeliveryItem()
 		{
+			this._PurchaseFollowUps = new EntitySet<PurchaseFollowUp>(new Action<PurchaseFollowUp>(this.attach_PurchaseFollowUps), new Action<PurchaseFollowUp>(this.detach_PurchaseFollowUps));
 			this._Delivery = default(EntityRef<Delivery>);
 			this._Item = default(EntityRef<Item>);
 			OnCreated();
@@ -1044,6 +1425,19 @@ namespace SolemateSystem
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="DeliveryItem_PurchaseFollowUp", Storage="_PurchaseFollowUps", ThisKey="DeliveryItemId", OtherKey="DeliveryItemId")]
+		public EntitySet<PurchaseFollowUp> PurchaseFollowUps
+		{
+			get
+			{
+				return this._PurchaseFollowUps;
+			}
+			set
+			{
+				this._PurchaseFollowUps.Assign(value);
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Delivery_DeliveryItem", Storage="_Delivery", ThisKey="DeliveryId", OtherKey="DeliveryId", IsForeignKey=true)]
 		public Delivery Delivery
 		{
@@ -1131,6 +1525,18 @@ namespace SolemateSystem
 				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
 			}
 		}
+		
+		private void attach_PurchaseFollowUps(PurchaseFollowUp entity)
+		{
+			this.SendPropertyChanging();
+			entity.DeliveryItem = this;
+		}
+		
+		private void detach_PurchaseFollowUps(PurchaseFollowUp entity)
+		{
+			this.SendPropertyChanging();
+			entity.DeliveryItem = null;
+		}
 	}
 	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Employees")]
@@ -1154,6 +1560,12 @@ namespace SolemateSystem
 		private EntitySet<Delivery> _Deliveries2;
 		
 		private EntitySet<InventoryTransaction> _InventoryTransactions;
+		
+		private EntitySet<Notification> _Notifications;
+		
+		private EntitySet<PurchaseEstimate> _PurchaseEstimates;
+		
+		private EntitySet<PurchaseFollowUp> _PurchaseFollowUps;
 		
 		private EntitySet<PurchaseOrder> _PurchaseOrders;
 		
@@ -1187,6 +1599,9 @@ namespace SolemateSystem
 			this._Deliveries1 = new EntitySet<Delivery>(new Action<Delivery>(this.attach_Deliveries1), new Action<Delivery>(this.detach_Deliveries1));
 			this._Deliveries2 = new EntitySet<Delivery>(new Action<Delivery>(this.attach_Deliveries2), new Action<Delivery>(this.detach_Deliveries2));
 			this._InventoryTransactions = new EntitySet<InventoryTransaction>(new Action<InventoryTransaction>(this.attach_InventoryTransactions), new Action<InventoryTransaction>(this.detach_InventoryTransactions));
+			this._Notifications = new EntitySet<Notification>(new Action<Notification>(this.attach_Notifications), new Action<Notification>(this.detach_Notifications));
+			this._PurchaseEstimates = new EntitySet<PurchaseEstimate>(new Action<PurchaseEstimate>(this.attach_PurchaseEstimates), new Action<PurchaseEstimate>(this.detach_PurchaseEstimates));
+			this._PurchaseFollowUps = new EntitySet<PurchaseFollowUp>(new Action<PurchaseFollowUp>(this.attach_PurchaseFollowUps), new Action<PurchaseFollowUp>(this.detach_PurchaseFollowUps));
 			this._PurchaseOrders = new EntitySet<PurchaseOrder>(new Action<PurchaseOrder>(this.attach_PurchaseOrders), new Action<PurchaseOrder>(this.detach_PurchaseOrders));
 			this._PurchaseOrders1 = new EntitySet<PurchaseOrder>(new Action<PurchaseOrder>(this.attach_PurchaseOrders1), new Action<PurchaseOrder>(this.detach_PurchaseOrders1));
 			this._Requisitions = new EntitySet<Requisition>(new Action<Requisition>(this.attach_Requisitions), new Action<Requisition>(this.detach_Requisitions));
@@ -1325,6 +1740,45 @@ namespace SolemateSystem
 			set
 			{
 				this._InventoryTransactions.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Employee_Notification", Storage="_Notifications", ThisKey="EmployeeId", OtherKey="PerformedById")]
+		public EntitySet<Notification> Notifications
+		{
+			get
+			{
+				return this._Notifications;
+			}
+			set
+			{
+				this._Notifications.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Employee_PurchaseEstimate", Storage="_PurchaseEstimates", ThisKey="EmployeeId", OtherKey="RecordedById")]
+		public EntitySet<PurchaseEstimate> PurchaseEstimates
+		{
+			get
+			{
+				return this._PurchaseEstimates;
+			}
+			set
+			{
+				this._PurchaseEstimates.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Employee_PurchaseFollowUp", Storage="_PurchaseFollowUps", ThisKey="EmployeeId", OtherKey="RecordedById")]
+		public EntitySet<PurchaseFollowUp> PurchaseFollowUps
+		{
+			get
+			{
+				return this._PurchaseFollowUps;
+			}
+			set
+			{
+				this._PurchaseFollowUps.Assign(value);
 			}
 		}
 		
@@ -1469,6 +1923,42 @@ namespace SolemateSystem
 		}
 		
 		private void detach_InventoryTransactions(InventoryTransaction entity)
+		{
+			this.SendPropertyChanging();
+			entity.Employee = null;
+		}
+		
+		private void attach_Notifications(Notification entity)
+		{
+			this.SendPropertyChanging();
+			entity.Employee = this;
+		}
+		
+		private void detach_Notifications(Notification entity)
+		{
+			this.SendPropertyChanging();
+			entity.Employee = null;
+		}
+		
+		private void attach_PurchaseEstimates(PurchaseEstimate entity)
+		{
+			this.SendPropertyChanging();
+			entity.Employee = this;
+		}
+		
+		private void detach_PurchaseEstimates(PurchaseEstimate entity)
+		{
+			this.SendPropertyChanging();
+			entity.Employee = null;
+		}
+		
+		private void attach_PurchaseFollowUps(PurchaseFollowUp entity)
+		{
+			this.SendPropertyChanging();
+			entity.Employee = this;
+		}
+		
+		private void detach_PurchaseFollowUps(PurchaseFollowUp entity)
 		{
 			this.SendPropertyChanging();
 			entity.Employee = null;
@@ -1881,6 +2371,10 @@ namespace SolemateSystem
 		
 		private EntitySet<InventoryTransaction> _InventoryTransactions;
 		
+		private EntitySet<Notification> _Notifications;
+		
+		private EntitySet<PurchaseEstimate> _PurchaseEstimates;
+		
 		private EntitySet<PurchaseOrderItem> _PurchaseOrderItems;
 		
 		private EntitySet<RequisitionItem> _RequisitionItems;
@@ -1909,6 +2403,8 @@ namespace SolemateSystem
 		{
 			this._DeliveryItems = new EntitySet<DeliveryItem>(new Action<DeliveryItem>(this.attach_DeliveryItems), new Action<DeliveryItem>(this.detach_DeliveryItems));
 			this._InventoryTransactions = new EntitySet<InventoryTransaction>(new Action<InventoryTransaction>(this.attach_InventoryTransactions), new Action<InventoryTransaction>(this.detach_InventoryTransactions));
+			this._Notifications = new EntitySet<Notification>(new Action<Notification>(this.attach_Notifications), new Action<Notification>(this.detach_Notifications));
+			this._PurchaseEstimates = new EntitySet<PurchaseEstimate>(new Action<PurchaseEstimate>(this.attach_PurchaseEstimates), new Action<PurchaseEstimate>(this.detach_PurchaseEstimates));
 			this._PurchaseOrderItems = new EntitySet<PurchaseOrderItem>(new Action<PurchaseOrderItem>(this.attach_PurchaseOrderItems), new Action<PurchaseOrderItem>(this.detach_PurchaseOrderItems));
 			this._RequisitionItems = new EntitySet<RequisitionItem>(new Action<RequisitionItem>(this.attach_RequisitionItems), new Action<RequisitionItem>(this.detach_RequisitionItems));
 			this._SolemateRestocks = new EntitySet<SolemateRestock>(new Action<SolemateRestock>(this.attach_SolemateRestocks), new Action<SolemateRestock>(this.detach_SolemateRestocks));
@@ -2061,6 +2557,32 @@ namespace SolemateSystem
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Item_Notification", Storage="_Notifications", ThisKey="ItemId", OtherKey="ItemId")]
+		public EntitySet<Notification> Notifications
+		{
+			get
+			{
+				return this._Notifications;
+			}
+			set
+			{
+				this._Notifications.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Item_PurchaseEstimate", Storage="_PurchaseEstimates", ThisKey="ItemId", OtherKey="ItemId")]
+		public EntitySet<PurchaseEstimate> PurchaseEstimates
+		{
+			get
+			{
+				return this._PurchaseEstimates;
+			}
+			set
+			{
+				this._PurchaseEstimates.Assign(value);
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Item_PurchaseOrderItem", Storage="_PurchaseOrderItems", ThisKey="ItemId", OtherKey="ItemId")]
 		public EntitySet<PurchaseOrderItem> PurchaseOrderItems
 		{
@@ -2144,6 +2666,30 @@ namespace SolemateSystem
 			entity.Item = null;
 		}
 		
+		private void attach_Notifications(Notification entity)
+		{
+			this.SendPropertyChanging();
+			entity.Item = this;
+		}
+		
+		private void detach_Notifications(Notification entity)
+		{
+			this.SendPropertyChanging();
+			entity.Item = null;
+		}
+		
+		private void attach_PurchaseEstimates(PurchaseEstimate entity)
+		{
+			this.SendPropertyChanging();
+			entity.Item = this;
+		}
+		
+		private void detach_PurchaseEstimates(PurchaseEstimate entity)
+		{
+			this.SendPropertyChanging();
+			entity.Item = null;
+		}
+		
 		private void attach_PurchaseOrderItems(PurchaseOrderItem entity)
 		{
 			this.SendPropertyChanging();
@@ -2178,6 +2724,1113 @@ namespace SolemateSystem
 		{
 			this.SendPropertyChanging();
 			entity.Item = null;
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Notifications")]
+	public partial class Notification : INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private int _NotificationId;
+		
+		private string _Title;
+		
+		private string _Message;
+		
+		private string _Category;
+		
+		private string _ReferenceNumber;
+		
+		private System.Nullable<int> _ItemId;
+		
+		private System.Nullable<int> _PerformedById;
+		
+		private bool _IsRead;
+		
+		private System.DateTime _CreatedAt;
+		
+		private string _TargetRole;
+		
+		private EntityRef<Employee> _Employee;
+		
+		private EntityRef<Item> _Item;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnNotificationIdChanging(int value);
+    partial void OnNotificationIdChanged();
+    partial void OnTitleChanging(string value);
+    partial void OnTitleChanged();
+    partial void OnMessageChanging(string value);
+    partial void OnMessageChanged();
+    partial void OnCategoryChanging(string value);
+    partial void OnCategoryChanged();
+    partial void OnReferenceNumberChanging(string value);
+    partial void OnReferenceNumberChanged();
+    partial void OnItemIdChanging(System.Nullable<int> value);
+    partial void OnItemIdChanged();
+    partial void OnPerformedByIdChanging(System.Nullable<int> value);
+    partial void OnPerformedByIdChanged();
+    partial void OnIsReadChanging(bool value);
+    partial void OnIsReadChanged();
+    partial void OnCreatedAtChanging(System.DateTime value);
+    partial void OnCreatedAtChanged();
+    partial void OnTargetRoleChanging(string value);
+    partial void OnTargetRoleChanged();
+    #endregion
+		
+		public Notification()
+		{
+			this._Employee = default(EntityRef<Employee>);
+			this._Item = default(EntityRef<Item>);
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NotificationId", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
+		public int NotificationId
+		{
+			get
+			{
+				return this._NotificationId;
+			}
+			set
+			{
+				if ((this._NotificationId != value))
+				{
+					this.OnNotificationIdChanging(value);
+					this.SendPropertyChanging();
+					this._NotificationId = value;
+					this.SendPropertyChanged("NotificationId");
+					this.OnNotificationIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Title", DbType="NVarChar(140) NOT NULL", CanBeNull=false)]
+		public string Title
+		{
+			get
+			{
+				return this._Title;
+			}
+			set
+			{
+				if ((this._Title != value))
+				{
+					this.OnTitleChanging(value);
+					this.SendPropertyChanging();
+					this._Title = value;
+					this.SendPropertyChanged("Title");
+					this.OnTitleChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Message", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
+		public string Message
+		{
+			get
+			{
+				return this._Message;
+			}
+			set
+			{
+				if ((this._Message != value))
+				{
+					this.OnMessageChanging(value);
+					this.SendPropertyChanging();
+					this._Message = value;
+					this.SendPropertyChanged("Message");
+					this.OnMessageChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Category", DbType="NVarChar(40) NOT NULL", CanBeNull=false)]
+		public string Category
+		{
+			get
+			{
+				return this._Category;
+			}
+			set
+			{
+				if ((this._Category != value))
+				{
+					this.OnCategoryChanging(value);
+					this.SendPropertyChanging();
+					this._Category = value;
+					this.SendPropertyChanged("Category");
+					this.OnCategoryChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReferenceNumber", DbType="NVarChar(60)")]
+		public string ReferenceNumber
+		{
+			get
+			{
+				return this._ReferenceNumber;
+			}
+			set
+			{
+				if ((this._ReferenceNumber != value))
+				{
+					this.OnReferenceNumberChanging(value);
+					this.SendPropertyChanging();
+					this._ReferenceNumber = value;
+					this.SendPropertyChanged("ReferenceNumber");
+					this.OnReferenceNumberChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ItemId", DbType="Int")]
+		public System.Nullable<int> ItemId
+		{
+			get
+			{
+				return this._ItemId;
+			}
+			set
+			{
+				if ((this._ItemId != value))
+				{
+					if (this._Item.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnItemIdChanging(value);
+					this.SendPropertyChanging();
+					this._ItemId = value;
+					this.SendPropertyChanged("ItemId");
+					this.OnItemIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PerformedById", DbType="Int")]
+		public System.Nullable<int> PerformedById
+		{
+			get
+			{
+				return this._PerformedById;
+			}
+			set
+			{
+				if ((this._PerformedById != value))
+				{
+					if (this._Employee.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnPerformedByIdChanging(value);
+					this.SendPropertyChanging();
+					this._PerformedById = value;
+					this.SendPropertyChanged("PerformedById");
+					this.OnPerformedByIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsRead", DbType="Bit NOT NULL")]
+		public bool IsRead
+		{
+			get
+			{
+				return this._IsRead;
+			}
+			set
+			{
+				if ((this._IsRead != value))
+				{
+					this.OnIsReadChanging(value);
+					this.SendPropertyChanging();
+					this._IsRead = value;
+					this.SendPropertyChanged("IsRead");
+					this.OnIsReadChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedAt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime CreatedAt
+		{
+			get
+			{
+				return this._CreatedAt;
+			}
+			set
+			{
+				if ((this._CreatedAt != value))
+				{
+					this.OnCreatedAtChanging(value);
+					this.SendPropertyChanging();
+					this._CreatedAt = value;
+					this.SendPropertyChanged("CreatedAt");
+					this.OnCreatedAtChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TargetRole", DbType="NVarChar(20)")]
+		public string TargetRole
+		{
+			get
+			{
+				return this._TargetRole;
+			}
+			set
+			{
+				if ((this._TargetRole != value))
+				{
+					this.OnTargetRoleChanging(value);
+					this.SendPropertyChanging();
+					this._TargetRole = value;
+					this.SendPropertyChanged("TargetRole");
+					this.OnTargetRoleChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Employee_Notification", Storage="_Employee", ThisKey="PerformedById", OtherKey="EmployeeId", IsForeignKey=true)]
+		public Employee Employee
+		{
+			get
+			{
+				return this._Employee.Entity;
+			}
+			set
+			{
+				Employee previousValue = this._Employee.Entity;
+				if (((previousValue != value) 
+							|| (this._Employee.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._Employee.Entity = null;
+						previousValue.Notifications.Remove(this);
+					}
+					this._Employee.Entity = value;
+					if ((value != null))
+					{
+						value.Notifications.Add(this);
+						this._PerformedById = value.EmployeeId;
+					}
+					else
+					{
+						this._PerformedById = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("Employee");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Item_Notification", Storage="_Item", ThisKey="ItemId", OtherKey="ItemId", IsForeignKey=true)]
+		public Item Item
+		{
+			get
+			{
+				return this._Item.Entity;
+			}
+			set
+			{
+				Item previousValue = this._Item.Entity;
+				if (((previousValue != value) 
+							|| (this._Item.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._Item.Entity = null;
+						previousValue.Notifications.Remove(this);
+					}
+					this._Item.Entity = value;
+					if ((value != null))
+					{
+						value.Notifications.Add(this);
+						this._ItemId = value.ItemId;
+					}
+					else
+					{
+						this._ItemId = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("Item");
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.PurchaseEstimates")]
+	public partial class PurchaseEstimate : INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private int _EstimateId;
+		
+		private int _SupplierId;
+		
+		private int _ItemId;
+		
+		private System.Nullable<int> _RequisitionId;
+		
+		private int _Qty;
+		
+		private decimal _UnitCost;
+		
+		private string _VendorReference;
+		
+		private int _RecordedById;
+		
+		private System.DateTime _RecordedAt;
+		
+		private System.Nullable<int> _PurchaseOrderId;
+		
+		private EntityRef<Item> _Item;
+		
+		private EntityRef<Employee> _Employee;
+		
+		private EntityRef<Supplier> _Supplier;
+		
+		private EntityRef<PurchaseOrder> _PurchaseOrder;
+		
+		private EntityRef<Requisition> _Requisition;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnEstimateIdChanging(int value);
+    partial void OnEstimateIdChanged();
+    partial void OnSupplierIdChanging(int value);
+    partial void OnSupplierIdChanged();
+    partial void OnItemIdChanging(int value);
+    partial void OnItemIdChanged();
+    partial void OnRequisitionIdChanging(System.Nullable<int> value);
+    partial void OnRequisitionIdChanged();
+    partial void OnQtyChanging(int value);
+    partial void OnQtyChanged();
+    partial void OnUnitCostChanging(decimal value);
+    partial void OnUnitCostChanged();
+    partial void OnVendorReferenceChanging(string value);
+    partial void OnVendorReferenceChanged();
+    partial void OnRecordedByIdChanging(int value);
+    partial void OnRecordedByIdChanged();
+    partial void OnRecordedAtChanging(System.DateTime value);
+    partial void OnRecordedAtChanged();
+    partial void OnPurchaseOrderIdChanging(System.Nullable<int> value);
+    partial void OnPurchaseOrderIdChanged();
+    #endregion
+		
+		public PurchaseEstimate()
+		{
+			this._Item = default(EntityRef<Item>);
+			this._Employee = default(EntityRef<Employee>);
+			this._Supplier = default(EntityRef<Supplier>);
+			this._PurchaseOrder = default(EntityRef<PurchaseOrder>);
+			this._Requisition = default(EntityRef<Requisition>);
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EstimateId", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
+		public int EstimateId
+		{
+			get
+			{
+				return this._EstimateId;
+			}
+			set
+			{
+				if ((this._EstimateId != value))
+				{
+					this.OnEstimateIdChanging(value);
+					this.SendPropertyChanging();
+					this._EstimateId = value;
+					this.SendPropertyChanged("EstimateId");
+					this.OnEstimateIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SupplierId", DbType="Int NOT NULL")]
+		public int SupplierId
+		{
+			get
+			{
+				return this._SupplierId;
+			}
+			set
+			{
+				if ((this._SupplierId != value))
+				{
+					if (this._Supplier.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnSupplierIdChanging(value);
+					this.SendPropertyChanging();
+					this._SupplierId = value;
+					this.SendPropertyChanged("SupplierId");
+					this.OnSupplierIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ItemId", DbType="Int NOT NULL")]
+		public int ItemId
+		{
+			get
+			{
+				return this._ItemId;
+			}
+			set
+			{
+				if ((this._ItemId != value))
+				{
+					if (this._Item.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnItemIdChanging(value);
+					this.SendPropertyChanging();
+					this._ItemId = value;
+					this.SendPropertyChanged("ItemId");
+					this.OnItemIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RequisitionId", DbType="Int")]
+		public System.Nullable<int> RequisitionId
+		{
+			get
+			{
+				return this._RequisitionId;
+			}
+			set
+			{
+				if ((this._RequisitionId != value))
+				{
+					if (this._Requisition.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnRequisitionIdChanging(value);
+					this.SendPropertyChanging();
+					this._RequisitionId = value;
+					this.SendPropertyChanged("RequisitionId");
+					this.OnRequisitionIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Qty", DbType="Int NOT NULL")]
+		public int Qty
+		{
+			get
+			{
+				return this._Qty;
+			}
+			set
+			{
+				if ((this._Qty != value))
+				{
+					this.OnQtyChanging(value);
+					this.SendPropertyChanging();
+					this._Qty = value;
+					this.SendPropertyChanged("Qty");
+					this.OnQtyChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UnitCost", DbType="Decimal(12,2) NOT NULL")]
+		public decimal UnitCost
+		{
+			get
+			{
+				return this._UnitCost;
+			}
+			set
+			{
+				if ((this._UnitCost != value))
+				{
+					this.OnUnitCostChanging(value);
+					this.SendPropertyChanging();
+					this._UnitCost = value;
+					this.SendPropertyChanged("UnitCost");
+					this.OnUnitCostChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VendorReference", DbType="NVarChar(80) NOT NULL", CanBeNull=false)]
+		public string VendorReference
+		{
+			get
+			{
+				return this._VendorReference;
+			}
+			set
+			{
+				if ((this._VendorReference != value))
+				{
+					this.OnVendorReferenceChanging(value);
+					this.SendPropertyChanging();
+					this._VendorReference = value;
+					this.SendPropertyChanged("VendorReference");
+					this.OnVendorReferenceChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecordedById", DbType="Int NOT NULL")]
+		public int RecordedById
+		{
+			get
+			{
+				return this._RecordedById;
+			}
+			set
+			{
+				if ((this._RecordedById != value))
+				{
+					if (this._Employee.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnRecordedByIdChanging(value);
+					this.SendPropertyChanging();
+					this._RecordedById = value;
+					this.SendPropertyChanged("RecordedById");
+					this.OnRecordedByIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecordedAt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime RecordedAt
+		{
+			get
+			{
+				return this._RecordedAt;
+			}
+			set
+			{
+				if ((this._RecordedAt != value))
+				{
+					this.OnRecordedAtChanging(value);
+					this.SendPropertyChanging();
+					this._RecordedAt = value;
+					this.SendPropertyChanged("RecordedAt");
+					this.OnRecordedAtChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PurchaseOrderId", DbType="Int")]
+		public System.Nullable<int> PurchaseOrderId
+		{
+			get
+			{
+				return this._PurchaseOrderId;
+			}
+			set
+			{
+				if ((this._PurchaseOrderId != value))
+				{
+					if (this._PurchaseOrder.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnPurchaseOrderIdChanging(value);
+					this.SendPropertyChanging();
+					this._PurchaseOrderId = value;
+					this.SendPropertyChanged("PurchaseOrderId");
+					this.OnPurchaseOrderIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Item_PurchaseEstimate", Storage="_Item", ThisKey="ItemId", OtherKey="ItemId", IsForeignKey=true)]
+		public Item Item
+		{
+			get
+			{
+				return this._Item.Entity;
+			}
+			set
+			{
+				Item previousValue = this._Item.Entity;
+				if (((previousValue != value) 
+							|| (this._Item.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._Item.Entity = null;
+						previousValue.PurchaseEstimates.Remove(this);
+					}
+					this._Item.Entity = value;
+					if ((value != null))
+					{
+						value.PurchaseEstimates.Add(this);
+						this._ItemId = value.ItemId;
+					}
+					else
+					{
+						this._ItemId = default(int);
+					}
+					this.SendPropertyChanged("Item");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Employee_PurchaseEstimate", Storage="_Employee", ThisKey="RecordedById", OtherKey="EmployeeId", IsForeignKey=true)]
+		public Employee Employee
+		{
+			get
+			{
+				return this._Employee.Entity;
+			}
+			set
+			{
+				Employee previousValue = this._Employee.Entity;
+				if (((previousValue != value) 
+							|| (this._Employee.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._Employee.Entity = null;
+						previousValue.PurchaseEstimates.Remove(this);
+					}
+					this._Employee.Entity = value;
+					if ((value != null))
+					{
+						value.PurchaseEstimates.Add(this);
+						this._RecordedById = value.EmployeeId;
+					}
+					else
+					{
+						this._RecordedById = default(int);
+					}
+					this.SendPropertyChanged("Employee");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Supplier_PurchaseEstimate", Storage="_Supplier", ThisKey="SupplierId", OtherKey="SupplierId", IsForeignKey=true)]
+		public Supplier Supplier
+		{
+			get
+			{
+				return this._Supplier.Entity;
+			}
+			set
+			{
+				Supplier previousValue = this._Supplier.Entity;
+				if (((previousValue != value) 
+							|| (this._Supplier.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._Supplier.Entity = null;
+						previousValue.PurchaseEstimates.Remove(this);
+					}
+					this._Supplier.Entity = value;
+					if ((value != null))
+					{
+						value.PurchaseEstimates.Add(this);
+						this._SupplierId = value.SupplierId;
+					}
+					else
+					{
+						this._SupplierId = default(int);
+					}
+					this.SendPropertyChanged("Supplier");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="PurchaseOrder_PurchaseEstimate", Storage="_PurchaseOrder", ThisKey="PurchaseOrderId", OtherKey="PurchaseOrderId", IsForeignKey=true)]
+		public PurchaseOrder PurchaseOrder
+		{
+			get
+			{
+				return this._PurchaseOrder.Entity;
+			}
+			set
+			{
+				PurchaseOrder previousValue = this._PurchaseOrder.Entity;
+				if (((previousValue != value) 
+							|| (this._PurchaseOrder.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._PurchaseOrder.Entity = null;
+						previousValue.PurchaseEstimates.Remove(this);
+					}
+					this._PurchaseOrder.Entity = value;
+					if ((value != null))
+					{
+						value.PurchaseEstimates.Add(this);
+						this._PurchaseOrderId = value.PurchaseOrderId;
+					}
+					else
+					{
+						this._PurchaseOrderId = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("PurchaseOrder");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Requisition_PurchaseEstimate", Storage="_Requisition", ThisKey="RequisitionId", OtherKey="RequisitionId", IsForeignKey=true)]
+		public Requisition Requisition
+		{
+			get
+			{
+				return this._Requisition.Entity;
+			}
+			set
+			{
+				Requisition previousValue = this._Requisition.Entity;
+				if (((previousValue != value) 
+							|| (this._Requisition.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._Requisition.Entity = null;
+						previousValue.PurchaseEstimates.Remove(this);
+					}
+					this._Requisition.Entity = value;
+					if ((value != null))
+					{
+						value.PurchaseEstimates.Add(this);
+						this._RequisitionId = value.RequisitionId;
+					}
+					else
+					{
+						this._RequisitionId = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("Requisition");
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.PurchaseFollowUps")]
+	public partial class PurchaseFollowUp : INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private int _FollowUpId;
+		
+		private int _DeliveryItemId;
+		
+		private string _ActionType;
+		
+		private string _Notes;
+		
+		private int _RecordedById;
+		
+		private System.DateTime _RecordedAt;
+		
+		private EntityRef<DeliveryItem> _DeliveryItem;
+		
+		private EntityRef<Employee> _Employee;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnFollowUpIdChanging(int value);
+    partial void OnFollowUpIdChanged();
+    partial void OnDeliveryItemIdChanging(int value);
+    partial void OnDeliveryItemIdChanged();
+    partial void OnActionTypeChanging(string value);
+    partial void OnActionTypeChanged();
+    partial void OnNotesChanging(string value);
+    partial void OnNotesChanged();
+    partial void OnRecordedByIdChanging(int value);
+    partial void OnRecordedByIdChanged();
+    partial void OnRecordedAtChanging(System.DateTime value);
+    partial void OnRecordedAtChanged();
+    #endregion
+		
+		public PurchaseFollowUp()
+		{
+			this._DeliveryItem = default(EntityRef<DeliveryItem>);
+			this._Employee = default(EntityRef<Employee>);
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FollowUpId", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
+		public int FollowUpId
+		{
+			get
+			{
+				return this._FollowUpId;
+			}
+			set
+			{
+				if ((this._FollowUpId != value))
+				{
+					this.OnFollowUpIdChanging(value);
+					this.SendPropertyChanging();
+					this._FollowUpId = value;
+					this.SendPropertyChanged("FollowUpId");
+					this.OnFollowUpIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DeliveryItemId", DbType="Int NOT NULL")]
+		public int DeliveryItemId
+		{
+			get
+			{
+				return this._DeliveryItemId;
+			}
+			set
+			{
+				if ((this._DeliveryItemId != value))
+				{
+					if (this._DeliveryItem.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnDeliveryItemIdChanging(value);
+					this.SendPropertyChanging();
+					this._DeliveryItemId = value;
+					this.SendPropertyChanged("DeliveryItemId");
+					this.OnDeliveryItemIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ActionType", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string ActionType
+		{
+			get
+			{
+				return this._ActionType;
+			}
+			set
+			{
+				if ((this._ActionType != value))
+				{
+					this.OnActionTypeChanging(value);
+					this.SendPropertyChanging();
+					this._ActionType = value;
+					this.SendPropertyChanged("ActionType");
+					this.OnActionTypeChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Notes", DbType="NVarChar(255) NOT NULL", CanBeNull=false)]
+		public string Notes
+		{
+			get
+			{
+				return this._Notes;
+			}
+			set
+			{
+				if ((this._Notes != value))
+				{
+					this.OnNotesChanging(value);
+					this.SendPropertyChanging();
+					this._Notes = value;
+					this.SendPropertyChanged("Notes");
+					this.OnNotesChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecordedById", DbType="Int NOT NULL")]
+		public int RecordedById
+		{
+			get
+			{
+				return this._RecordedById;
+			}
+			set
+			{
+				if ((this._RecordedById != value))
+				{
+					if (this._Employee.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnRecordedByIdChanging(value);
+					this.SendPropertyChanging();
+					this._RecordedById = value;
+					this.SendPropertyChanged("RecordedById");
+					this.OnRecordedByIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecordedAt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime RecordedAt
+		{
+			get
+			{
+				return this._RecordedAt;
+			}
+			set
+			{
+				if ((this._RecordedAt != value))
+				{
+					this.OnRecordedAtChanging(value);
+					this.SendPropertyChanging();
+					this._RecordedAt = value;
+					this.SendPropertyChanged("RecordedAt");
+					this.OnRecordedAtChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="DeliveryItem_PurchaseFollowUp", Storage="_DeliveryItem", ThisKey="DeliveryItemId", OtherKey="DeliveryItemId", IsForeignKey=true)]
+		public DeliveryItem DeliveryItem
+		{
+			get
+			{
+				return this._DeliveryItem.Entity;
+			}
+			set
+			{
+				DeliveryItem previousValue = this._DeliveryItem.Entity;
+				if (((previousValue != value) 
+							|| (this._DeliveryItem.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._DeliveryItem.Entity = null;
+						previousValue.PurchaseFollowUps.Remove(this);
+					}
+					this._DeliveryItem.Entity = value;
+					if ((value != null))
+					{
+						value.PurchaseFollowUps.Add(this);
+						this._DeliveryItemId = value.DeliveryItemId;
+					}
+					else
+					{
+						this._DeliveryItemId = default(int);
+					}
+					this.SendPropertyChanged("DeliveryItem");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Employee_PurchaseFollowUp", Storage="_Employee", ThisKey="RecordedById", OtherKey="EmployeeId", IsForeignKey=true)]
+		public Employee Employee
+		{
+			get
+			{
+				return this._Employee.Entity;
+			}
+			set
+			{
+				Employee previousValue = this._Employee.Entity;
+				if (((previousValue != value) 
+							|| (this._Employee.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._Employee.Entity = null;
+						previousValue.PurchaseFollowUps.Remove(this);
+					}
+					this._Employee.Entity = value;
+					if ((value != null))
+					{
+						value.PurchaseFollowUps.Add(this);
+						this._RecordedById = value.EmployeeId;
+					}
+					else
+					{
+						this._RecordedById = default(int);
+					}
+					this.SendPropertyChanged("Employee");
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
 		}
 	}
 	
@@ -2493,7 +4146,19 @@ namespace SolemateSystem
 		
 		private string _PoStatus;
 		
+		private System.Nullable<int> _RequisitionId;
+		
+		private System.Nullable<decimal> _AvailableBudget;
+		
+		private System.Nullable<decimal> _ApprovalLimit;
+		
+		private string _ReviewNotes;
+		
+		private System.Nullable<System.DateTime> _IssuedAt;
+		
 		private EntitySet<Delivery> _Deliveries;
+		
+		private EntitySet<PurchaseEstimate> _PurchaseEstimates;
 		
 		private EntitySet<PurchaseOrderItem> _PurchaseOrderItems;
 		
@@ -2502,6 +4167,8 @@ namespace SolemateSystem
 		private EntityRef<Employee> _Employee1;
 		
 		private EntityRef<Supplier> _Supplier;
+		
+		private EntityRef<Requisition> _Requisition;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -2525,15 +4192,27 @@ namespace SolemateSystem
     partial void OnApprovalStatusChanged();
     partial void OnPoStatusChanging(string value);
     partial void OnPoStatusChanged();
+    partial void OnRequisitionIdChanging(System.Nullable<int> value);
+    partial void OnRequisitionIdChanged();
+    partial void OnAvailableBudgetChanging(System.Nullable<decimal> value);
+    partial void OnAvailableBudgetChanged();
+    partial void OnApprovalLimitChanging(System.Nullable<decimal> value);
+    partial void OnApprovalLimitChanged();
+    partial void OnReviewNotesChanging(string value);
+    partial void OnReviewNotesChanged();
+    partial void OnIssuedAtChanging(System.Nullable<System.DateTime> value);
+    partial void OnIssuedAtChanged();
     #endregion
 		
 		public PurchaseOrder()
 		{
 			this._Deliveries = new EntitySet<Delivery>(new Action<Delivery>(this.attach_Deliveries), new Action<Delivery>(this.detach_Deliveries));
+			this._PurchaseEstimates = new EntitySet<PurchaseEstimate>(new Action<PurchaseEstimate>(this.attach_PurchaseEstimates), new Action<PurchaseEstimate>(this.detach_PurchaseEstimates));
 			this._PurchaseOrderItems = new EntitySet<PurchaseOrderItem>(new Action<PurchaseOrderItem>(this.attach_PurchaseOrderItems), new Action<PurchaseOrderItem>(this.detach_PurchaseOrderItems));
 			this._Employee = default(EntityRef<Employee>);
 			this._Employee1 = default(EntityRef<Employee>);
 			this._Supplier = default(EntityRef<Supplier>);
+			this._Requisition = default(EntityRef<Requisition>);
 			OnCreated();
 		}
 		
@@ -2729,6 +4408,110 @@ namespace SolemateSystem
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RequisitionId", DbType="Int")]
+		public System.Nullable<int> RequisitionId
+		{
+			get
+			{
+				return this._RequisitionId;
+			}
+			set
+			{
+				if ((this._RequisitionId != value))
+				{
+					if (this._Requisition.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnRequisitionIdChanging(value);
+					this.SendPropertyChanging();
+					this._RequisitionId = value;
+					this.SendPropertyChanged("RequisitionId");
+					this.OnRequisitionIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AvailableBudget", DbType="Decimal(18,2)")]
+		public System.Nullable<decimal> AvailableBudget
+		{
+			get
+			{
+				return this._AvailableBudget;
+			}
+			set
+			{
+				if ((this._AvailableBudget != value))
+				{
+					this.OnAvailableBudgetChanging(value);
+					this.SendPropertyChanging();
+					this._AvailableBudget = value;
+					this.SendPropertyChanged("AvailableBudget");
+					this.OnAvailableBudgetChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ApprovalLimit", DbType="Decimal(18,2)")]
+		public System.Nullable<decimal> ApprovalLimit
+		{
+			get
+			{
+				return this._ApprovalLimit;
+			}
+			set
+			{
+				if ((this._ApprovalLimit != value))
+				{
+					this.OnApprovalLimitChanging(value);
+					this.SendPropertyChanging();
+					this._ApprovalLimit = value;
+					this.SendPropertyChanged("ApprovalLimit");
+					this.OnApprovalLimitChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReviewNotes", DbType="NVarChar(255)")]
+		public string ReviewNotes
+		{
+			get
+			{
+				return this._ReviewNotes;
+			}
+			set
+			{
+				if ((this._ReviewNotes != value))
+				{
+					this.OnReviewNotesChanging(value);
+					this.SendPropertyChanging();
+					this._ReviewNotes = value;
+					this.SendPropertyChanged("ReviewNotes");
+					this.OnReviewNotesChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IssuedAt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> IssuedAt
+		{
+			get
+			{
+				return this._IssuedAt;
+			}
+			set
+			{
+				if ((this._IssuedAt != value))
+				{
+					this.OnIssuedAtChanging(value);
+					this.SendPropertyChanging();
+					this._IssuedAt = value;
+					this.SendPropertyChanged("IssuedAt");
+					this.OnIssuedAtChanged();
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="PurchaseOrder_Delivery", Storage="_Deliveries", ThisKey="PurchaseOrderId", OtherKey="PurchaseOrderId")]
 		public EntitySet<Delivery> Deliveries
 		{
@@ -2739,6 +4522,19 @@ namespace SolemateSystem
 			set
 			{
 				this._Deliveries.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="PurchaseOrder_PurchaseEstimate", Storage="_PurchaseEstimates", ThisKey="PurchaseOrderId", OtherKey="PurchaseOrderId")]
+		public EntitySet<PurchaseEstimate> PurchaseEstimates
+		{
+			get
+			{
+				return this._PurchaseEstimates;
+			}
+			set
+			{
+				this._PurchaseEstimates.Assign(value);
 			}
 		}
 		
@@ -2857,6 +4653,40 @@ namespace SolemateSystem
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Requisition_PurchaseOrder", Storage="_Requisition", ThisKey="RequisitionId", OtherKey="RequisitionId", IsForeignKey=true)]
+		public Requisition Requisition
+		{
+			get
+			{
+				return this._Requisition.Entity;
+			}
+			set
+			{
+				Requisition previousValue = this._Requisition.Entity;
+				if (((previousValue != value) 
+							|| (this._Requisition.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._Requisition.Entity = null;
+						previousValue.PurchaseOrders.Remove(this);
+					}
+					this._Requisition.Entity = value;
+					if ((value != null))
+					{
+						value.PurchaseOrders.Add(this);
+						this._RequisitionId = value.RequisitionId;
+					}
+					else
+					{
+						this._RequisitionId = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("Requisition");
+				}
+			}
+		}
+		
 		public event PropertyChangingEventHandler PropertyChanging;
 		
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -2884,6 +4714,18 @@ namespace SolemateSystem
 		}
 		
 		private void detach_Deliveries(Delivery entity)
+		{
+			this.SendPropertyChanging();
+			entity.PurchaseOrder = null;
+		}
+		
+		private void attach_PurchaseEstimates(PurchaseEstimate entity)
+		{
+			this.SendPropertyChanging();
+			entity.PurchaseOrder = this;
+		}
+		
+		private void detach_PurchaseEstimates(PurchaseEstimate entity)
 		{
 			this.SendPropertyChanging();
 			entity.PurchaseOrder = null;
@@ -3216,6 +5058,10 @@ namespace SolemateSystem
 		
 		private EntitySet<Delivery> _Deliveries;
 		
+		private EntitySet<PurchaseEstimate> _PurchaseEstimates;
+		
+		private EntitySet<PurchaseOrder> _PurchaseOrders;
+		
 		private EntitySet<RequisitionItem> _RequisitionItems;
 		
 		private EntitySet<SolemateRestock> _SolemateRestocks;
@@ -3251,6 +5097,8 @@ namespace SolemateSystem
 		public Requisition()
 		{
 			this._Deliveries = new EntitySet<Delivery>(new Action<Delivery>(this.attach_Deliveries), new Action<Delivery>(this.detach_Deliveries));
+			this._PurchaseEstimates = new EntitySet<PurchaseEstimate>(new Action<PurchaseEstimate>(this.attach_PurchaseEstimates), new Action<PurchaseEstimate>(this.detach_PurchaseEstimates));
+			this._PurchaseOrders = new EntitySet<PurchaseOrder>(new Action<PurchaseOrder>(this.attach_PurchaseOrders), new Action<PurchaseOrder>(this.detach_PurchaseOrders));
 			this._RequisitionItems = new EntitySet<RequisitionItem>(new Action<RequisitionItem>(this.attach_RequisitionItems), new Action<RequisitionItem>(this.detach_RequisitionItems));
 			this._SolemateRestocks = new EntitySet<SolemateRestock>(new Action<SolemateRestock>(this.attach_SolemateRestocks), new Action<SolemateRestock>(this.detach_SolemateRestocks));
 			this._Employee = default(EntityRef<Employee>);
@@ -3459,6 +5307,32 @@ namespace SolemateSystem
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Requisition_PurchaseEstimate", Storage="_PurchaseEstimates", ThisKey="RequisitionId", OtherKey="RequisitionId")]
+		public EntitySet<PurchaseEstimate> PurchaseEstimates
+		{
+			get
+			{
+				return this._PurchaseEstimates;
+			}
+			set
+			{
+				this._PurchaseEstimates.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Requisition_PurchaseOrder", Storage="_PurchaseOrders", ThisKey="RequisitionId", OtherKey="RequisitionId")]
+		public EntitySet<PurchaseOrder> PurchaseOrders
+		{
+			get
+			{
+				return this._PurchaseOrders;
+			}
+			set
+			{
+				this._PurchaseOrders.Assign(value);
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Requisition_RequisitionItem", Storage="_RequisitionItems", ThisKey="RequisitionId", OtherKey="RequisitionId")]
 		public EntitySet<RequisitionItem> RequisitionItems
 		{
@@ -3585,6 +5459,30 @@ namespace SolemateSystem
 			entity.Requisition = null;
 		}
 		
+		private void attach_PurchaseEstimates(PurchaseEstimate entity)
+		{
+			this.SendPropertyChanging();
+			entity.Requisition = this;
+		}
+		
+		private void detach_PurchaseEstimates(PurchaseEstimate entity)
+		{
+			this.SendPropertyChanging();
+			entity.Requisition = null;
+		}
+		
+		private void attach_PurchaseOrders(PurchaseOrder entity)
+		{
+			this.SendPropertyChanging();
+			entity.Requisition = this;
+		}
+		
+		private void detach_PurchaseOrders(PurchaseOrder entity)
+		{
+			this.SendPropertyChanging();
+			entity.Requisition = null;
+		}
+		
 		private void attach_RequisitionItems(RequisitionItem entity)
 		{
 			this.SendPropertyChanging();
@@ -3626,6 +5524,8 @@ namespace SolemateSystem
 		
 		private string _PasswordSalt;
 		
+		private bool _IsLocked;
+		
 		private EntityRef<Employee> _Employee;
 		
     #region Extensibility Method Definitions
@@ -3642,6 +5542,8 @@ namespace SolemateSystem
     partial void OnPasswordHashChanged();
     partial void OnPasswordSaltChanging(string value);
     partial void OnPasswordSaltChanged();
+    partial void OnIsLockedChanging(bool value);
+    partial void OnIsLockedChanged();
     #endregion
 		
 		public SolemateAccount()
@@ -3750,6 +5652,26 @@ namespace SolemateSystem
 					this._PasswordSalt = value;
 					this.SendPropertyChanged("PasswordSalt");
 					this.OnPasswordSaltChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsLocked", DbType="Bit NOT NULL")]
+		public bool IsLocked
+		{
+			get
+			{
+				return this._IsLocked;
+			}
+			set
+			{
+				if ((this._IsLocked != value))
+				{
+					this.OnIsLockedChanging(value);
+					this.SendPropertyChanging();
+					this._IsLocked = value;
+					this.SendPropertyChanged("IsLocked");
+					this.OnIsLockedChanged();
 				}
 			}
 		}
@@ -4260,6 +6182,10 @@ namespace SolemateSystem
 		
 		private System.DateTime _CreatedAt;
 		
+		private string _ModuleName;
+		
+		private System.Nullable<int> _PerformedById;
+		
     #region Extensibility Method Definitions
     partial void OnLoaded();
     partial void OnValidate(System.Data.Linq.ChangeAction action);
@@ -4270,6 +6196,10 @@ namespace SolemateSystem
     partial void OnDescriptionChanged();
     partial void OnCreatedAtChanging(System.DateTime value);
     partial void OnCreatedAtChanged();
+    partial void OnModuleNameChanging(string value);
+    partial void OnModuleNameChanged();
+    partial void OnPerformedByIdChanging(System.Nullable<int> value);
+    partial void OnPerformedByIdChanged();
     #endregion
 		
 		public SolemateWorkflowLog()
@@ -4337,6 +6267,46 @@ namespace SolemateSystem
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ModuleName", DbType="NVarChar(40) NOT NULL", CanBeNull=false)]
+		public string ModuleName
+		{
+			get
+			{
+				return this._ModuleName;
+			}
+			set
+			{
+				if ((this._ModuleName != value))
+				{
+					this.OnModuleNameChanging(value);
+					this.SendPropertyChanging();
+					this._ModuleName = value;
+					this.SendPropertyChanged("ModuleName");
+					this.OnModuleNameChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PerformedById", DbType="Int")]
+		public System.Nullable<int> PerformedById
+		{
+			get
+			{
+				return this._PerformedById;
+			}
+			set
+			{
+				if ((this._PerformedById != value))
+				{
+					this.OnPerformedByIdChanging(value);
+					this.SendPropertyChanging();
+					this._PerformedById = value;
+					this.SendPropertyChanged("PerformedById");
+					this.OnPerformedByIdChanged();
+				}
+			}
+		}
+		
 		public event PropertyChangingEventHandler PropertyChanging;
 		
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -4354,197 +6324,300 @@ namespace SolemateSystem
 			if ((this.PropertyChanged != null))
 			{
 				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.vw_PurchasingNeeds")]
+	public partial class vw_PurchasingNeed
+	{
+		
+		private System.Nullable<int> _RequisitionId;
+		
+		private string _Source;
+		
+		private int _ItemId;
+		
+		private string _ItemName;
+		
+		private int _CurrentStockQty;
+		
+		private int _RestockThreshold;
+		
+		private System.Nullable<long> _OutstandingRequest;
+		
+		private System.Nullable<long> _IncomingQty;
+		
+		private System.Nullable<long> _SuggestedQty;
+		
+		private decimal _DefaultUnitCost;
+		
+		public vw_PurchasingNeed()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RequisitionId", DbType="Int")]
+		public System.Nullable<int> RequisitionId
+		{
+			get
+			{
+				return this._RequisitionId;
+			}
+			set
+			{
+				if ((this._RequisitionId != value))
+				{
+					this._RequisitionId = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Source", DbType="NVarChar(40) NOT NULL", CanBeNull=false)]
+		public string Source
+		{
+			get
+			{
+				return this._Source;
+			}
+			set
+			{
+				if ((this._Source != value))
+				{
+					this._Source = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ItemId", DbType="Int NOT NULL")]
+		public int ItemId
+		{
+			get
+			{
+				return this._ItemId;
+			}
+			set
+			{
+				if ((this._ItemId != value))
+				{
+					this._ItemId = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ItemName", DbType="NVarChar(120) NOT NULL", CanBeNull=false)]
+		public string ItemName
+		{
+			get
+			{
+				return this._ItemName;
+			}
+			set
+			{
+				if ((this._ItemName != value))
+				{
+					this._ItemName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurrentStockQty", DbType="Int NOT NULL")]
+		public int CurrentStockQty
+		{
+			get
+			{
+				return this._CurrentStockQty;
+			}
+			set
+			{
+				if ((this._CurrentStockQty != value))
+				{
+					this._CurrentStockQty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RestockThreshold", DbType="Int NOT NULL")]
+		public int RestockThreshold
+		{
+			get
+			{
+				return this._RestockThreshold;
+			}
+			set
+			{
+				if ((this._RestockThreshold != value))
+				{
+					this._RestockThreshold = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OutstandingRequest", DbType="BigInt")]
+		public System.Nullable<long> OutstandingRequest
+		{
+			get
+			{
+				return this._OutstandingRequest;
+			}
+			set
+			{
+				if ((this._OutstandingRequest != value))
+				{
+					this._OutstandingRequest = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IncomingQty", DbType="BigInt")]
+		public System.Nullable<long> IncomingQty
+		{
+			get
+			{
+				return this._IncomingQty;
+			}
+			set
+			{
+				if ((this._IncomingQty != value))
+				{
+					this._IncomingQty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SuggestedQty", DbType="BigInt")]
+		public System.Nullable<long> SuggestedQty
+		{
+			get
+			{
+				return this._SuggestedQty;
+			}
+			set
+			{
+				if ((this._SuggestedQty != value))
+				{
+					this._SuggestedQty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DefaultUnitCost", DbType="Decimal(12,2) NOT NULL")]
+		public decimal DefaultUnitCost
+		{
+			get
+			{
+				return this._DefaultUnitCost;
+			}
+			set
+			{
+				if ((this._DefaultUnitCost != value))
+				{
+					this._DefaultUnitCost = value;
+				}
 			}
 		}
 	}
 	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Suppliers")]
-	public partial class Supplier : INotifyPropertyChanging, INotifyPropertyChanged
+	public partial class usp_CreateDeliveryResult
 	{
 		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		private System.Nullable<int> _CreatedDeliveryId;
 		
-		private int _SupplierId;
-		
-		private string _SupplierName;
-		
-		private string _Address;
-		
-		private string _ContactInfo;
-		
-		private EntitySet<Delivery> _Deliveries;
-		
-		private EntitySet<PurchaseOrder> _PurchaseOrders;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnSupplierIdChanging(int value);
-    partial void OnSupplierIdChanged();
-    partial void OnSupplierNameChanging(string value);
-    partial void OnSupplierNameChanged();
-    partial void OnAddressChanging(string value);
-    partial void OnAddressChanged();
-    partial void OnContactInfoChanging(string value);
-    partial void OnContactInfoChanged();
-    #endregion
-		
-		public Supplier()
+		public usp_CreateDeliveryResult()
 		{
-			this._Deliveries = new EntitySet<Delivery>(new Action<Delivery>(this.attach_Deliveries), new Action<Delivery>(this.detach_Deliveries));
-			this._PurchaseOrders = new EntitySet<PurchaseOrder>(new Action<PurchaseOrder>(this.attach_PurchaseOrders), new Action<PurchaseOrder>(this.detach_PurchaseOrders));
-			OnCreated();
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SupplierId", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
-		public int SupplierId
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedDeliveryId", DbType="Int")]
+		public System.Nullable<int> CreatedDeliveryId
 		{
 			get
 			{
-				return this._SupplierId;
+				return this._CreatedDeliveryId;
 			}
 			set
 			{
-				if ((this._SupplierId != value))
+				if ((this._CreatedDeliveryId != value))
 				{
-					this.OnSupplierIdChanging(value);
-					this.SendPropertyChanging();
-					this._SupplierId = value;
-					this.SendPropertyChanged("SupplierId");
-					this.OnSupplierIdChanged();
+					this._CreatedDeliveryId = value;
 				}
 			}
 		}
+	}
+	
+	public partial class usp_CreateDeliveryHeaderResult
+	{
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SupplierName", DbType="NVarChar(120) NOT NULL", CanBeNull=false)]
-		public string SupplierName
+		private System.Nullable<int> _CreatedDeliveryId;
+		
+		public usp_CreateDeliveryHeaderResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedDeliveryId", DbType="Int")]
+		public System.Nullable<int> CreatedDeliveryId
 		{
 			get
 			{
-				return this._SupplierName;
+				return this._CreatedDeliveryId;
 			}
 			set
 			{
-				if ((this._SupplierName != value))
+				if ((this._CreatedDeliveryId != value))
 				{
-					this.OnSupplierNameChanging(value);
-					this.SendPropertyChanging();
-					this._SupplierName = value;
-					this.SendPropertyChanged("SupplierName");
-					this.OnSupplierNameChanged();
+					this._CreatedDeliveryId = value;
 				}
 			}
 		}
+	}
+	
+	public partial class usp_CreateDraftFromEstimateResult
+	{
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Address", DbType="NVarChar(255)")]
-		public string Address
+		private System.Nullable<int> _CreatedPurchaseOrderId;
+		
+		public usp_CreateDraftFromEstimateResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedPurchaseOrderId", DbType="Int")]
+		public System.Nullable<int> CreatedPurchaseOrderId
 		{
 			get
 			{
-				return this._Address;
+				return this._CreatedPurchaseOrderId;
 			}
 			set
 			{
-				if ((this._Address != value))
+				if ((this._CreatedPurchaseOrderId != value))
 				{
-					this.OnAddressChanging(value);
-					this.SendPropertyChanging();
-					this._Address = value;
-					this.SendPropertyChanged("Address");
-					this.OnAddressChanged();
+					this._CreatedPurchaseOrderId = value;
 				}
 			}
 		}
+	}
+	
+	public partial class usp_CreatePurchaseOrderResult
+	{
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ContactInfo", DbType="NVarChar(120)")]
-		public string ContactInfo
+		private System.Nullable<int> _CreatedPurchaseOrderId;
+		
+		public usp_CreatePurchaseOrderResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedPurchaseOrderId", DbType="Int")]
+		public System.Nullable<int> CreatedPurchaseOrderId
 		{
 			get
 			{
-				return this._ContactInfo;
+				return this._CreatedPurchaseOrderId;
 			}
 			set
 			{
-				if ((this._ContactInfo != value))
+				if ((this._CreatedPurchaseOrderId != value))
 				{
-					this.OnContactInfoChanging(value);
-					this.SendPropertyChanging();
-					this._ContactInfo = value;
-					this.SendPropertyChanged("ContactInfo");
-					this.OnContactInfoChanged();
+					this._CreatedPurchaseOrderId = value;
 				}
 			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Supplier_Delivery", Storage="_Deliveries", ThisKey="SupplierId", OtherKey="SupplierId")]
-		public EntitySet<Delivery> Deliveries
-		{
-			get
-			{
-				return this._Deliveries;
-			}
-			set
-			{
-				this._Deliveries.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Supplier_PurchaseOrder", Storage="_PurchaseOrders", ThisKey="SupplierId", OtherKey="SupplierId")]
-		public EntitySet<PurchaseOrder> PurchaseOrders
-		{
-			get
-			{
-				return this._PurchaseOrders;
-			}
-			set
-			{
-				this._PurchaseOrders.Assign(value);
-			}
-		}
-		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
-		}
-		
-		private void attach_Deliveries(Delivery entity)
-		{
-			this.SendPropertyChanging();
-			entity.Supplier = this;
-		}
-		
-		private void detach_Deliveries(Delivery entity)
-		{
-			this.SendPropertyChanging();
-			entity.Supplier = null;
-		}
-		
-		private void attach_PurchaseOrders(PurchaseOrder entity)
-		{
-			this.SendPropertyChanging();
-			entity.Supplier = this;
-		}
-		
-		private void detach_PurchaseOrders(PurchaseOrder entity)
-		{
-			this.SendPropertyChanging();
-			entity.Supplier = null;
 		}
 	}
 	
@@ -4631,6 +6704,32 @@ namespace SolemateSystem
 				if ((this._PerformedByRole != value))
 				{
 					this._PerformedByRole = value;
+				}
+			}
+		}
+	}
+	
+	public partial class usp_SaveEmployeeAccountResult
+	{
+		
+		private System.Nullable<int> _SavedEmployeeId;
+		
+		public usp_SaveEmployeeAccountResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SavedEmployeeId", DbType="Int")]
+		public System.Nullable<int> SavedEmployeeId
+		{
+			get
+			{
+				return this._SavedEmployeeId;
+			}
+			set
+			{
+				if ((this._SavedEmployeeId != value))
+				{
+					this._SavedEmployeeId = value;
 				}
 			}
 		}
