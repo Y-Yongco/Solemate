@@ -16,4 +16,31 @@ SolemateInventoryApp/**/*.user
 SolemateInventoryApp/**/*.suo
 SolemateInventoryApp/**/*.mdf
 SolemateInventoryApp/**/*.ldf
-SolemateInventoryApp/**/*.ndf
+SolemateInventoryApp/**/*.ndf# Visual Studio
+.vs/
+[Bb]in/
+[Oo]bj/
+packages/
+TestResults/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+
+# Database files
+*.bak
+*.mdf
+*.ldf
+
+# Build outputs
+*.exe
+*.pdb
+*.log
+
+# Environment secrets
+.env
+.env.*
+
+# Allow Requisition project
+!/SolemateSystem/
