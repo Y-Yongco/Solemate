@@ -3,6 +3,8 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using SolemateDeliverySystem;
+using SolemateInventoryApp;
 
 namespace SolemateSystem
 {
@@ -303,8 +305,11 @@ namespace SolemateSystem
                 }
             }
 
-            selected.BackColor =
-                Theme.DarkRed;
+            if (selected != null)
+            {
+                selected.BackColor =
+                    Theme.DarkRed;
+            }
         }
 
         // ==========================================
@@ -439,9 +444,6 @@ namespace SolemateSystem
                 int requestId =
                     Convert.ToInt32(selected["ID"]);
 
-                // Reload the request from the database
-                // to ensure the selected record is current.
-
                 DataTable requests =
                     Database.GetRequests(currentUser);
 
@@ -521,14 +523,71 @@ namespace SolemateSystem
         private void btnInventory_Click(
             object sender, EventArgs e)
         {
-            MessageBox.Show(
-                "The Inventory module will be connected " +
-                "during system integration.",
-                "Inventory Module",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
+            Execute(() =>
+            {
+                if (currentUser == null)
+                {
+                    throw new UnauthorizedAccessException(
+                        "Active user session is required.");
+                }
+
+                SolemateInventoryApp.SessionContext.SignIn(
+                    currentUser.EmployeeId,
+                    currentUser.FullName,
+                    currentUser.Role);
+
+                using (var inventoryForm = new MainDashboardForm())
+                {
+                    inventoryForm.ShowDialog(this);
+                }
+
+                ShowDashboard();
+            });
         }
 
+        // ==========================================
+        // PURCHASING MODULE
+        // ==========================================
+
+        private void btnPurchasing_Click(
+            object sender, EventArgs e)
+        {
+            Execute(() =>
+            {
+                SetActiveButton(btnPurchasing);
+                PurchasingIntegration.OpenPurchasing(this, currentUser);
+                ShowDashboard();
+            });
+        }
+
+        // ==========================================
+        // DELIVERY MODULE
+        // ==========================================
+
+        private void btnDelivery_Click(
+            object sender, EventArgs e)
+        {
+            Execute(() =>
+            {
+                if (currentUser == null)
+                {
+                    throw new UnauthorizedAccessException(
+                        "Active user session is required.");
+                }
+
+                SetActiveButton(btnDelivery);
+
+                using (var deliveryForm = new MainDeliveryForm(
+                    currentUser.EmployeeId,
+                    currentUser.FullName,
+                    currentUser.Role))
+                {
+                    deliveryForm.ShowDialog(this);
+                }
+
+                ShowDashboard();
+            });
+        }
 
         // ==========================================
         // NOTIFICATIONS
@@ -549,7 +608,6 @@ namespace SolemateSystem
             });
         }
 
-
         // ==========================================
         // REFRESH CURRENT PAGE
         // ==========================================
@@ -565,6 +623,14 @@ namespace SolemateSystem
 
                 case "Inventory":
                     btnInventory_Click(sender, e);
+                    break;
+
+                case "Purchasing":
+                    btnPurchasing_Click(sender, e);
+                    break;
+
+                case "Delivery":
+                    btnDelivery_Click(sender, e);
                     break;
 
                 case "Notifications":
@@ -629,9 +695,6 @@ namespace SolemateSystem
 
                     e.CellStyle.ForeColor =
                         Theme.Red;
-
-                    // Change display text only.
-                    // Database status remains unchanged.
 
                     e.Value = "For Revision";
 

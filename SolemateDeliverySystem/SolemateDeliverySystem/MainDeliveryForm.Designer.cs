@@ -6,8 +6,6 @@
         private System.Windows.Forms.Panel pnlHeader;
         private System.Windows.Forms.Label lblTitle;
         private System.Windows.Forms.Label lblSessionInfo;
-        private System.Windows.Forms.ComboBox cboActiveUser;
-        private System.Windows.Forms.Label lblSwitchUser;
         private System.Windows.Forms.Panel pnlTopBar;
         private System.Windows.Forms.Button btnDispatchReceive;
         private System.Windows.Forms.Button btnFinalizeDelivery;
@@ -42,8 +40,6 @@
             this.pnlHeader = new System.Windows.Forms.Panel();
             this.lblTitle = new System.Windows.Forms.Label();
             this.lblSessionInfo = new System.Windows.Forms.Label();
-            this.lblSwitchUser = new System.Windows.Forms.Label();
-            this.cboActiveUser = new System.Windows.Forms.ComboBox();
             this.pnlTopBar = new System.Windows.Forms.Panel();
             this.btnDispatchReceive = new System.Windows.Forms.Button();
             this.btnFinalizeDelivery = new System.Windows.Forms.Button();
@@ -83,8 +79,6 @@
             this.pnlHeader.Size = new System.Drawing.Size(1280, 72);
             this.pnlHeader.TabIndex = 0;
             this.pnlHeader.Tag = "HeaderBar";
-            this.pnlHeader.Controls.Add(this.cboActiveUser);
-            this.pnlHeader.Controls.Add(this.lblSwitchUser);
             this.pnlHeader.Controls.Add(this.lblSessionInfo);
             this.pnlHeader.Controls.Add(this.lblTitle);
 
@@ -97,32 +91,15 @@
             this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "Solemate Delivery & Receiving System";
 
+            this.lblSessionInfo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblSessionInfo.AutoSize = true;
             this.lblSessionInfo.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblSessionInfo.ForeColor = System.Drawing.Color.White;
-            this.lblSessionInfo.Location = new System.Drawing.Point(540, 24);
+            this.lblSessionInfo.Location = new System.Drawing.Point(920, 24);
             this.lblSessionInfo.Name = "lblSessionInfo";
-            this.lblSessionInfo.Size = new System.Drawing.Size(260, 19);
+            this.lblSessionInfo.Size = new System.Drawing.Size(336, 19);
             this.lblSessionInfo.TabIndex = 1;
             this.lblSessionInfo.Text = "Active User: System Admin | Role: Admin";
-
-            this.lblSwitchUser.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.lblSwitchUser.AutoSize = true;
-            this.lblSwitchUser.ForeColor = System.Drawing.Color.White;
-            this.lblSwitchUser.Location = new System.Drawing.Point(865, 24);
-            this.lblSwitchUser.Name = "lblSwitchUser";
-            this.lblSwitchUser.Size = new System.Drawing.Size(95, 19);
-            this.lblSwitchUser.TabIndex = 2;
-            this.lblSwitchUser.Text = "Switch Role:";
-
-            this.cboActiveUser.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.cboActiveUser.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboActiveUser.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41);
-            this.cboActiveUser.Location = new System.Drawing.Point(968, 20);
-            this.cboActiveUser.Name = "cboActiveUser";
-            this.cboActiveUser.Size = new System.Drawing.Size(288, 28);
-            this.cboActiveUser.TabIndex = 3;
-            this.cboActiveUser.SelectedIndexChanged += new System.EventHandler(this.cboActiveUser_SelectedIndexChanged);
 
             this.pnlTopBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlTopBar.Location = new System.Drawing.Point(0, 72);

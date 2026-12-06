@@ -1,9 +1,9 @@
-C:\Users\joshu\Downloads\Ae WORKS\Solemate_Purchasing\Solemate_Purchasingg\Solemate_Purchasingg\bin\Debug\Solemate_Purchasingg.exe.config
-C:\Users\joshu\Downloads\Ae WORKS\Solemate_Purchasing\Solemate_Purchasingg\Solemate_Purchasingg\bin\Debug\Solemate_Purchasingg.exe
-C:\Users\joshu\Downloads\Ae WORKS\Solemate_Purchasing\Solemate_Purchasingg\Solemate_Purchasingg\bin\Debug\Solemate_Purchasingg.pdb
-C:\Users\joshu\Downloads\Ae WORKS\Solemate_Purchasing\Solemate_Purchasingg\Solemate_Purchasingg\obj\Debug\Solemate_Purchasingg.csproj.AssemblyReference.cache
-C:\Users\joshu\Downloads\Ae WORKS\Solemate_Purchasing\Solemate_Purchasingg\Solemate_Purchasingg\obj\Debug\Solemate_Purchasingg.Properties.Resources.resources
-C:\Users\joshu\Downloads\Ae WORKS\Solemate_Purchasing\Solemate_Purchasingg\Solemate_Purchasingg\obj\Debug\Solemate_Purchasingg.csproj.GenerateResource.cache
-C:\Users\joshu\Downloads\Ae WORKS\Solemate_Purchasing\Solemate_Purchasingg\Solemate_Purchasingg\obj\Debug\Solemate_Purchasingg.csproj.CoreCompileInputs.cache
-C:\Users\joshu\Downloads\Ae WORKS\Solemate_Purchasing\Solemate_Purchasingg\Solemate_Purchasingg\obj\Debug\Solemate_Purchasingg.exe
-C:\Users\joshu\Downloads\Ae WORKS\Solemate_Purchasing\Solemate_Purchasingg\Solemate_Purchasingg\obj\Debug\Solemate_Purchasingg.pdb
+C:\Users\jonie\Documents\solemate\Solemate\Solemate_Purchasingg\Solemate_Purchasingg\bin\Debug\Solemate_Purchasingg.dll.config
+C:\Users\jonie\Documents\solemate\Solemate\Solemate_Purchasingg\Solemate_Purchasingg\bin\Debug\Solemate_Purchasingg.dll
+C:\Users\jonie\Documents\solemate\Solemate\Solemate_Purchasingg\Solemate_Purchasingg\bin\Debug\Solemate_Purchasingg.pdb
+C:\Users\jonie\Documents\solemate\Solemate\Solemate_Purchasingg\Solemate_Purchasingg\obj\Debug\Solemate_Purchasingg.csproj.AssemblyReference.cache
+C:\Users\jonie\Documents\solemate\Solemate\Solemate_Purchasingg\Solemate_Purchasingg\obj\Debug\Solemate_Purchasingg.Properties.Resources.resources
+C:\Users\jonie\Documents\solemate\Solemate\Solemate_Purchasingg\Solemate_Purchasingg\obj\Debug\Solemate_Purchasingg.csproj.GenerateResource.cache
+C:\Users\jonie\Documents\solemate\Solemate\Solemate_Purchasingg\Solemate_Purchasingg\obj\Debug\Solemate_Purchasingg.csproj.CoreCompileInputs.cache
+C:\Users\jonie\Documents\solemate\Solemate\Solemate_Purchasingg\Solemate_Purchasingg\obj\Debug\Solemate_Purchasingg.dll
+C:\Users\jonie\Documents\solemate\Solemate\Solemate_Purchasingg\Solemate_Purchasingg\obj\Debug\Solemate_Purchasingg.pdb

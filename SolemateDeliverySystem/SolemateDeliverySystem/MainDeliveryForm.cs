@@ -6,57 +6,25 @@ namespace SolemateDeliverySystem
 {
     public partial class MainDeliveryForm : Form
     {
-        private bool _loadingUsers;
-
         public MainDeliveryForm()
+            : this(
+                SessionContext.CurrentUserId,
+                SessionContext.CurrentUserName,
+                SessionContext.CurrentRole)
         {
-            InitializeComponent();
-            ThemeHelper.ApplyFormTheme(this);
-            LoadActiveUsers();
-            RefreshDashboardData();
         }
 
-        private void LoadActiveUsers()
+        public MainDeliveryForm(int userId, string fullName, string roleName)
         {
-            try
+            if (userId > 0 && !string.IsNullOrWhiteSpace(fullName) && !string.IsNullOrWhiteSpace(roleName))
             {
-                _loadingUsers = true;
-                using (var db = DbHelper.CreateContext())
-                {
-                    var users = db.Employees
-                        .Where(e => e.IsActive)
-                        .OrderBy(e => e.EmployeeId)
-                        .Select(e => new
-                        {
-                            e.EmployeeId,
-                            Display = e.FullName + " (" + e.RoleName + ")"
-                        })
-                        .ToList();
+                SessionContext.SetUser(userId, fullName.Trim(), roleName.Trim());
+            }
 
-                    cboActiveUser.DataSource = users;
-                    cboActiveUser.DisplayMember = "Display";
-                    cboActiveUser.ValueMember = "EmployeeId";
-
-                    if (users.Any(u => u.EmployeeId == SessionContext.CurrentUserId))
-                    {
-                        cboActiveUser.SelectedValue = SessionContext.CurrentUserId;
-                    }
-                    else if (users.Count > 0)
-                    {
-                        var first = db.Employees.First(e => e.EmployeeId == users[0].EmployeeId);
-                        SessionContext.SetUser(first.EmployeeId, first.FullName, first.RoleName);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                DbHelper.ShowDbError(ex, "Load Active Users Error");
-            }
-            finally
-            {
-                _loadingUsers = false;
-                UpdateRoleBadge();
-            }
+            InitializeComponent();
+            ThemeHelper.ApplyFormTheme(this);
+            UpdateRoleBadge();
+            RefreshDashboardData();
         }
 
         private void UpdateRoleBadge()
@@ -94,9 +62,21 @@ namespace SolemateDeliverySystem
                         ? string.Format("Delivery Alerts ({0})", unreadAlerts)
                         : "Delivery Alerts";
 
-                    var rows =
+                    var itemSummaries = db.DeliveryItems
+                        .GroupBy(di => di.DeliveryId)
+                        .Select(g => new
+                        {
+                            DeliveryId = g.Key,
+                            LineItemsCount = g.Count(),
+                            TotalAccepted = g.Sum(x => (int?)x.QtyAccepted) ?? 0,
+                            TotalDiscrepancy = g.Sum(x => (int?)x.QtyRejectedOrShort) ?? 0
+                        })
+                        .ToList();
+
+                    var deliveryHeaderRows = (
                         from d in db.Deliveries
-                        join empRec in db.Employees on d.ReceivedById equals empRec.EmployeeId
+                        join empRec in db.Employees on d.ReceivedById equals empRec.EmployeeId into recGroup
+                        from empRec in recGroup.DefaultIfEmpty()
                         orderby d.DeliveryId descending
                         select new
                         {
@@ -107,34 +87,37 @@ namespace SolemateDeliverySystem
                             d.RequisitionId,
                             d.DateReceived,
                             d.ShipmentStatus,
-                            ReceivedBy = empRec.FullName,
-                            LineItemsCount = d.DeliveryItems.Count(),
-                            TotalAccepted = d.DeliveryItems.Sum(di => (int?)di.QtyAccepted) ?? 0,
-                            TotalDiscrepancy = d.DeliveryItems.Sum(di => (int?)di.QtyRejectedOrShort) ?? 0
-                        };
+                            ReceivedBy = empRec != null ? empRec.FullName : "Unknown"
+                        })
+                        .ToList();
 
-                    dgvDeliveries.DataSource = rows.ToList();
+                    var summaryLookup = itemSummaries.ToDictionary(s => s.DeliveryId);
+
+                    var rows = deliveryHeaderRows.Select(d =>
+                    {
+                        summaryLookup.TryGetValue(d.DeliveryId, out var sum);
+                        return new
+                        {
+                            d.DeliveryId,
+                            d.ReceivingNumber,
+                            d.DeliverySourceType,
+                            d.PurchaseOrderId,
+                            d.RequisitionId,
+                            d.DateReceived,
+                            d.ShipmentStatus,
+                            d.ReceivedBy,
+                            LineItemsCount = sum?.LineItemsCount ?? 0,
+                            TotalAccepted = sum?.TotalAccepted ?? 0,
+                            TotalDiscrepancy = sum?.TotalDiscrepancy ?? 0
+                        };
+                    }).ToList();
+
+                    dgvDeliveries.DataSource = rows;
                 }
             }
             catch (Exception ex)
             {
                 DbHelper.ShowDbError(ex, "Refresh Deliveries Error");
-            }
-        }
-
-        private void cboActiveUser_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (_loadingUsers || cboActiveUser.SelectedValue == null) return;
-
-            int empId = Convert.ToInt32(cboActiveUser.SelectedValue);
-            using (var db = DbHelper.CreateContext())
-            {
-                var emp = db.Employees.FirstOrDefault(x => x.EmployeeId == empId);
-                if (emp != null)
-                {
-                    SessionContext.SetUser(emp.EmployeeId, emp.FullName, emp.RoleName);
-                    UpdateRoleBadge();
-                }
             }
         }
 
@@ -160,9 +143,10 @@ namespace SolemateDeliverySystem
             }
 
             int? selectedDeliveryId = null;
-            if (dgvDeliveries.CurrentRow != null && dgvDeliveries.CurrentRow.Cells["DeliveryId"] != null)
+            var cellVal = dgvDeliveries.CurrentRow?.Cells["DeliveryId"]?.Value;
+            if (cellVal != null && cellVal != DBNull.Value && int.TryParse(cellVal.ToString(), out int parsedId))
             {
-                selectedDeliveryId = Convert.ToInt32(dgvDeliveries.CurrentRow.Cells["DeliveryId"].Value);
+                selectedDeliveryId = parsedId;
             }
 
             using (var frm = new DeliveryFinalizationForm(selectedDeliveryId))

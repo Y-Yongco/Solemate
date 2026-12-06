@@ -1,4 +1,5 @@
-﻿using System.Drawing;
+﻿using System.ComponentModel;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace SolemateDeliverySystem
@@ -12,13 +13,24 @@ namespace SolemateDeliverySystem
         public static readonly Color WhiteBg = Color.White;
         public static readonly Color BorderGray = Color.FromArgb(220, 220, 220);
         public static readonly Color TextDark = Color.FromArgb(33, 37, 41);
+        public static readonly Color AlternatingRowBg = Color.FromArgb(250, 250, 250);
+
+        public static readonly Font RegularFont = new Font("Segoe UI", 10F, FontStyle.Regular);
+        public static readonly Font BoldFont = new Font("Segoe UI", 10F, FontStyle.Bold);
 
         public static void ApplyFormTheme(Form form)
         {
+            if (form == null) return;
+
             form.BackColor = PageBg;
             form.ForeColor = TextDark;
-            form.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            form.WindowState = FormWindowState.Maximized;
+            form.Font = RegularFont;
+
+            if (LicenseManager.UsageMode != LicenseUsageMode.Designtime)
+            {
+                form.WindowState = FormWindowState.Maximized;
+            }
+
             StyleControls(form.Controls);
         }
 
@@ -26,9 +38,10 @@ namespace SolemateDeliverySystem
         {
             foreach (Control c in controls)
             {
+                string tag = c.Tag?.ToString() ?? string.Empty;
+
                 if (c is Panel pnl)
                 {
-                    string tag = pnl.Tag != null ? pnl.Tag.ToString() : string.Empty;
                     if (tag == "HeaderBar")
                     {
                         pnl.BackColor = PrimaryRed;
@@ -42,13 +55,13 @@ namespace SolemateDeliverySystem
                 }
                 else if (c is Button btn)
                 {
-                    bool isPrimary = btn.Tag != null && btn.Tag.ToString() == "Primary";
+                    bool isPrimary = tag == "Primary";
                     btn.FlatStyle = FlatStyle.Flat;
                     btn.FlatAppearance.BorderColor = isPrimary ? PrimaryRed : BorderGray;
                     btn.FlatAppearance.BorderSize = 1;
                     btn.BackColor = isPrimary ? PrimaryRed : WhiteBg;
                     btn.ForeColor = isPrimary ? WhiteBg : PrimaryRed;
-                    btn.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+                    btn.Font = BoldFont;
                     btn.Cursor = Cursors.Hand;
                 }
                 else if (c is DataGridView dgv)
@@ -61,12 +74,12 @@ namespace SolemateDeliverySystem
                     dgv.RowTemplate.Height = 30;
                     dgv.ColumnHeadersDefaultCellStyle.BackColor = PrimaryRed;
                     dgv.ColumnHeadersDefaultCellStyle.ForeColor = WhiteBg;
-                    dgv.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+                    dgv.ColumnHeadersDefaultCellStyle.Font = BoldFont;
                     dgv.DefaultCellStyle.BackColor = WhiteBg;
                     dgv.DefaultCellStyle.ForeColor = TextDark;
                     dgv.DefaultCellStyle.SelectionBackColor = SoftRedBg;
                     dgv.DefaultCellStyle.SelectionForeColor = TextDark;
-                    dgv.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(250, 250, 250);
+                    dgv.AlternatingRowsDefaultCellStyle.BackColor = AlternatingRowBg;
                     dgv.RowHeadersVisible = false;
                     dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
                     dgv.ReadOnly = true;

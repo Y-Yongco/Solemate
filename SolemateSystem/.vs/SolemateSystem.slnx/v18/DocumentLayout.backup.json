@@ -1,0 +1,517 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8678B51E-17D5-4528-AF0F-8D15CB50CC85}|..\\SolemateDeliverySystem\\SolemateDeliverySystem\\SolemateDeliverySystem.csproj|c:\\users\\jonie\\documents\\solemate\\solemate\\solematedeliverysystem\\solematedeliverysystem\\deliveryfinalizationform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8678B51E-17D5-4528-AF0F-8D15CB50CC85}|..\\SolemateDeliverySystem\\SolemateDeliverySystem\\SolemateDeliverySystem.csproj|c:\\users\\jonie\\documents\\solemate\\solemate\\solematedeliverysystem\\solematedeliverysystem\\deliveryfinalizationform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8678B51E-17D5-4528-AF0F-8D15CB50CC85}|..\\SolemateDeliverySystem\\SolemateDeliverySystem\\SolemateDeliverySystem.csproj|c:\\users\\jonie\\documents\\solemate\\solemate\\solematedeliverysystem\\solematedeliverysystem\\deliverynotificationsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8678B51E-17D5-4528-AF0F-8D15CB50CC85}|..\\SolemateDeliverySystem\\SolemateDeliverySystem\\SolemateDeliverySystem.csproj|c:\\users\\jonie\\documents\\solemate\\solemate\\solematedeliverysystem\\solematedeliverysystem\\deliverynotificationsform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8678B51E-17D5-4528-AF0F-8D15CB50CC85}|..\\SolemateDeliverySystem\\SolemateDeliverySystem\\SolemateDeliverySystem.csproj|c:\\users\\jonie\\documents\\solemate\\solemate\\solematedeliverysystem\\solematedeliverysystem\\deliveryworkflowform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8678B51E-17D5-4528-AF0F-8D15CB50CC85}|..\\SolemateDeliverySystem\\SolemateDeliverySystem\\SolemateDeliverySystem.csproj|c:\\users\\jonie\\documents\\solemate\\solemate\\solematedeliverysystem\\solematedeliverysystem\\deliveryworkflowform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8678B51E-17D5-4528-AF0F-8D15CB50CC85}|..\\SolemateDeliverySystem\\SolemateDeliverySystem\\SolemateDeliverySystem.csproj|c:\\users\\jonie\\documents\\solemate\\solemate\\solematedeliverysystem\\solematedeliverysystem\\notificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8678B51E-17D5-4528-AF0F-8D15CB50CC85}|..\\SolemateDeliverySystem\\SolemateDeliverySystem\\SolemateDeliverySystem.csproj|c:\\users\\jonie\\documents\\solemate\\solemate\\solematedeliverysystem\\solematedeliverysystem\\maindeliveryform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8678B51E-17D5-4528-AF0F-8D15CB50CC85}|..\\SolemateDeliverySystem\\SolemateDeliverySystem\\SolemateDeliverySystem.csproj|c:\\users\\jonie\\documents\\solemate\\solemate\\solematedeliverysystem\\solematedeliverysystem\\maindeliveryform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FF97F873-C9B8-482F-AA46-4545EF450058}|SolemateSystem\\SolemateSystem.csproj|C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\solematesystem\\frmstaffdashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FF97F873-C9B8-482F-AA46-4545EF450058}|SolemateSystem\\SolemateSystem.csproj|solutionrelative:solematesystem\\frmstaffdashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FF97F873-C9B8-482F-AA46-4545EF450058}|SolemateSystem\\SolemateSystem.csproj|C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\solematesystem\\frmstaffdashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{FF97F873-C9B8-482F-AA46-4545EF450058}|SolemateSystem\\SolemateSystem.csproj|solutionrelative:solematesystem\\frmstaffdashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FF97F873-C9B8-482F-AA46-4545EF450058}|SolemateSystem\\SolemateSystem.csproj|C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\solematesystem\\frmadmindashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FF97F873-C9B8-482F-AA46-4545EF450058}|SolemateSystem\\SolemateSystem.csproj|solutionrelative:solematesystem\\frmadmindashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FF97F873-C9B8-482F-AA46-4545EF450058}|SolemateSystem\\SolemateSystem.csproj|C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\solematesystem\\deliveryintegration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FF97F873-C9B8-482F-AA46-4545EF450058}|SolemateSystem\\SolemateSystem.csproj|solutionrelative:solematesystem\\deliveryintegration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8678B51E-17D5-4528-AF0F-8D15CB50CC85}|..\\SolemateDeliverySystem\\SolemateDeliverySystem\\SolemateDeliverySystem.csproj|c:\\users\\jonie\\documents\\solemate\\solemate\\solematedeliverysystem\\solematedeliverysystem\\sessioncontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8678B51E-17D5-4528-AF0F-8D15CB50CC85}|..\\SolemateDeliverySystem\\SolemateDeliverySystem\\SolemateDeliverySystem.csproj|c:\\users\\jonie\\documents\\solemate\\solemate\\solematedeliverysystem\\solematedeliverysystem\\maindeliveryform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FF97F873-C9B8-482F-AA46-4545EF450058}|SolemateSystem\\SolemateSystem.csproj|C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\solematesystem\\app.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{FF97F873-C9B8-482F-AA46-4545EF450058}|SolemateSystem\\SolemateSystem.csproj|solutionrelative:solematesystem\\app.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8678B51E-17D5-4528-AF0F-8D15CB50CC85}|..\\SolemateDeliverySystem\\SolemateDeliverySystem\\SolemateDeliverySystem.csproj|c:\\users\\jonie\\documents\\solemate\\solemate\\solematedeliverysystem\\solematedeliverysystem\\app.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8678B51E-17D5-4528-AF0F-8D15CB50CC85}|..\\SolemateDeliverySystem\\SolemateDeliverySystem\\SolemateDeliverySystem.csproj|c:\\users\\jonie\\documents\\solemate\\solemate\\solematedeliverysystem\\solematedeliverysystem\\solematedatacontext.dbml||{B465B5AD-8799-4507-B90A-EE29ACF36AF9}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FF97F873-C9B8-482F-AA46-4545EF450058}|SolemateSystem\\SolemateSystem.csproj|C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\solematesystem\\purchasingintegration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FF97F873-C9B8-482F-AA46-4545EF450058}|SolemateSystem\\SolemateSystem.csproj|solutionrelative:solematesystem\\purchasingintegration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FF97F873-C9B8-482F-AA46-4545EF450058}|SolemateSystem\\SolemateSystem.csproj|C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\solematesystem\\frmstaffdashboard.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FF97F873-C9B8-482F-AA46-4545EF450058}|SolemateSystem\\SolemateSystem.csproj|solutionrelative:solematesystem\\frmstaffdashboard.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8678B51E-17D5-4528-AF0F-8D15CB50CC85}|..\\SolemateDeliverySystem\\SolemateDeliverySystem\\SolemateDeliverySystem.csproj|c:\\users\\jonie\\documents\\solemate\\solemate\\solematedeliverysystem\\solematedeliverysystem\\themehelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8678B51E-17D5-4528-AF0F-8D15CB50CC85}|..\\SolemateDeliverySystem\\SolemateDeliverySystem\\SolemateDeliverySystem.csproj|c:\\users\\jonie\\documents\\solemate\\solemate\\solematedeliverysystem\\solematedeliverysystem\\dbhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B7EF81BB-A501-4E71-BAC7-698CEE3F2C57}|..\\Solemate_Purchasingg\\Solemate_Purchasingg\\Solemate_Purchasingg.csproj|c:\\users\\jonie\\documents\\solemate\\solemate\\solemate_purchasingg\\solemate_purchasingg\\forms\\recordestimateform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B7EF81BB-A501-4E71-BAC7-698CEE3F2C57}|..\\Solemate_Purchasingg\\Solemate_Purchasingg\\Solemate_Purchasingg.csproj|c:\\users\\jonie\\documents\\solemate\\solemate\\solemate_purchasingg\\solemate_purchasingg\\forms\\recordestimateform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B7EF81BB-A501-4E71-BAC7-698CEE3F2C57}|..\\Solemate_Purchasingg\\Solemate_Purchasingg\\Solemate_Purchasingg.csproj|c:\\users\\jonie\\documents\\solemate\\solemate\\solemate_purchasingg\\solemate_purchasingg\\solemate.dbml||{B465B5AD-8799-4507-B90A-EE29ACF36AF9}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FF97F873-C9B8-482F-AA46-4545EF450058}|SolemateSystem\\SolemateSystem.csproj|C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\solematesystem\\solemate.dbml||{B465B5AD-8799-4507-B90A-EE29ACF36AF9}|",
+      "RelativeMoniker": "D:0:0:{FF97F873-C9B8-482F-AA46-4545EF450058}|SolemateSystem\\SolemateSystem.csproj|solutionrelative:solematesystem\\solemate.dbml||{B465B5AD-8799-4507-B90A-EE29ACF36AF9}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FF97F873-C9B8-482F-AA46-4545EF450058}|SolemateSystem\\SolemateSystem.csproj|C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\solematesystem\\formnotifications.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{FF97F873-C9B8-482F-AA46-4545EF450058}|SolemateSystem\\SolemateSystem.csproj|solutionrelative:solematesystem\\formnotifications.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FF97F873-C9B8-482F-AA46-4545EF450058}|SolemateSystem\\SolemateSystem.csproj|C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\solematesystem\\database.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FF97F873-C9B8-482F-AA46-4545EF450058}|SolemateSystem\\SolemateSystem.csproj|solutionrelative:solematesystem\\database.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FF97F873-C9B8-482F-AA46-4545EF450058}|SolemateSystem\\SolemateSystem.csproj|C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\solematesystem\\frmadmindashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{FF97F873-C9B8-482F-AA46-4545EF450058}|SolemateSystem\\SolemateSystem.csproj|solutionrelative:solematesystem\\frmadmindashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FF97F873-C9B8-482F-AA46-4545EF450058}|SolemateSystem\\SolemateSystem.csproj|C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\solematesystem\\formworkflowhistory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{FF97F873-C9B8-482F-AA46-4545EF450058}|SolemateSystem\\SolemateSystem.csproj|solutionrelative:solematesystem\\formworkflowhistory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FF97F873-C9B8-482F-AA46-4545EF450058}|SolemateSystem\\SolemateSystem.csproj|C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\solematesystem\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FF97F873-C9B8-482F-AA46-4545EF450058}|SolemateSystem\\SolemateSystem.csproj|solutionrelative:solematesystem\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B7EF81BB-A501-4E71-BAC7-698CEE3F2C57}|..\\Solemate_Purchasingg\\Solemate_Purchasingg\\Solemate_Purchasingg.csproj|c:\\users\\jonie\\documents\\solemate\\solemate\\solemate_purchasingg\\solemate_purchasingg\\solemate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{269a02dc-6af8-11d3-bdc4-00c04f688e50}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "DeliveryFinalizationForm.cs",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\DeliveryFinalizationForm.cs",
+              "RelativeDocumentMoniker": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\DeliveryFinalizationForm.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\DeliveryFinalizationForm.cs",
+              "RelativeToolTip": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\DeliveryFinalizationForm.cs",
+              "ViewState": "AgIAAGkAAAAAAAAAAAAuwHAAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T15:22:08.017Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "DeliveryFinalizationForm.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\DeliveryFinalizationForm.Designer.cs",
+              "RelativeDocumentMoniker": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\DeliveryFinalizationForm.Designer.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\DeliveryFinalizationForm.Designer.cs",
+              "RelativeToolTip": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\DeliveryFinalizationForm.Designer.cs",
+              "ViewState": "AgIAAJgAAAAAAAAAAAAkwKoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T15:22:43.673Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "DeliveryNotificationsForm.cs",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\DeliveryNotificationsForm.cs",
+              "RelativeDocumentMoniker": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\DeliveryNotificationsForm.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\DeliveryNotificationsForm.cs",
+              "RelativeToolTip": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\DeliveryNotificationsForm.cs",
+              "ViewState": "AgIAADgAAAAAAAAAAAAkwEoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T15:22:17.84Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "DeliveryNotificationsForm.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\DeliveryNotificationsForm.Designer.cs",
+              "RelativeDocumentMoniker": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\DeliveryNotificationsForm.Designer.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\DeliveryNotificationsForm.Designer.cs",
+              "RelativeToolTip": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\DeliveryNotificationsForm.Designer.cs",
+              "ViewState": "AgIAAFkAAAAAAAAAAAAkwGsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T15:22:31.463Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "DeliveryWorkflowForm.cs",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\DeliveryWorkflowForm.cs",
+              "RelativeDocumentMoniker": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\DeliveryWorkflowForm.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\DeliveryWorkflowForm.cs",
+              "RelativeToolTip": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\DeliveryWorkflowForm.cs",
+              "ViewState": "AgIAANkBAAAAAAAAAAAkwOsBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T15:21:55.877Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "DeliveryWorkflowForm.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\DeliveryWorkflowForm.Designer.cs",
+              "RelativeDocumentMoniker": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\DeliveryWorkflowForm.Designer.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\DeliveryWorkflowForm.Designer.cs",
+              "RelativeToolTip": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\DeliveryWorkflowForm.Designer.cs",
+              "ViewState": "AgIAAMMBAAAAAAAAAAAkwMkBAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T15:22:33.233Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "NotificationService.cs",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\NotificationService.cs",
+              "RelativeDocumentMoniker": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\NotificationService.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\NotificationService.cs",
+              "RelativeToolTip": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\NotificationService.cs",
+              "ViewState": "AgIAAGUAAAAAAAAAAAAkwHcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T15:21:42.198Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "MainDeliveryForm.cs",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\MainDeliveryForm.cs",
+              "RelativeDocumentMoniker": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\MainDeliveryForm.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\MainDeliveryForm.cs",
+              "RelativeToolTip": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\MainDeliveryForm.cs",
+              "ViewState": "AgIAAKIAAAAAAAAAAAAswKwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T14:06:23.893Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "MainDeliveryForm.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\MainDeliveryForm.Designer.cs",
+              "RelativeDocumentMoniker": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\MainDeliveryForm.Designer.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\MainDeliveryForm.Designer.cs",
+              "RelativeToolTip": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\MainDeliveryForm.Designer.cs",
+              "ViewState": "AgIAADABAAAAAAAAAAAkwDwBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T14:48:06.057Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "FrmStaffDashboard.cs",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\SolemateSystem\\FrmStaffDashboard.cs",
+              "RelativeDocumentMoniker": "SolemateSystem\\FrmStaffDashboard.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\SolemateSystem\\FrmStaffDashboard.cs",
+              "RelativeToolTip": "SolemateSystem\\FrmStaffDashboard.cs",
+              "ViewState": "AgIAANMCAAAAAAAAAAAYwOQCAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T11:00:06.879Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "FrmStaffDashboard.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\SolemateSystem\\FrmStaffDashboard.cs",
+              "RelativeDocumentMoniker": "SolemateSystem\\FrmStaffDashboard.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\SolemateSystem\\FrmStaffDashboard.cs [Design]",
+              "RelativeToolTip": "SolemateSystem\\FrmStaffDashboard.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T10:58:36.299Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "FrmAdminDashboard.cs",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\SolemateSystem\\FrmAdminDashboard.cs",
+              "RelativeDocumentMoniker": "SolemateSystem\\FrmAdminDashboard.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\SolemateSystem\\FrmAdminDashboard.cs",
+              "RelativeToolTip": "SolemateSystem\\FrmAdminDashboard.cs",
+              "ViewState": "AgIAAAoCAAAAAAAAAAAUwBACAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T10:58:51.143Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "DeliveryIntegration.cs",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\SolemateSystem\\DeliveryIntegration.cs",
+              "RelativeDocumentMoniker": "SolemateSystem\\DeliveryIntegration.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\SolemateSystem\\DeliveryIntegration.cs",
+              "RelativeToolTip": "SolemateSystem\\DeliveryIntegration.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAkwB4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T14:15:53.339Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "SessionContext.cs",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\SessionContext.cs",
+              "RelativeDocumentMoniker": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\SessionContext.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\SessionContext.cs",
+              "RelativeToolTip": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\SessionContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T14:53:30.16Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "MainDeliveryForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\MainDeliveryForm.cs",
+              "RelativeDocumentMoniker": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\MainDeliveryForm.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\MainDeliveryForm.cs [Design]",
+              "RelativeToolTip": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\MainDeliveryForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T14:48:08.209Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "App.config",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\SolemateSystem\\App.config",
+              "RelativeDocumentMoniker": "SolemateSystem\\App.config",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\SolemateSystem\\App.config",
+              "RelativeToolTip": "SolemateSystem\\App.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAADzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-12-06T14:37:19.753Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "App.config",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\App.config",
+              "RelativeDocumentMoniker": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\App.config",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\App.config",
+              "RelativeToolTip": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\App.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-12-06T14:35:43.034Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "SolemateDataContext.dbml",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\SolemateDataContext.dbml",
+              "RelativeDocumentMoniker": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\SolemateDataContext.dbml",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\SolemateDataContext.dbml",
+              "RelativeToolTip": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\SolemateDataContext.dbml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001722|",
+              "WhenOpened": "2026-12-06T13:52:40.956Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "PurchasingIntegration.cs",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\SolemateSystem\\PurchasingIntegration.cs",
+              "RelativeDocumentMoniker": "SolemateSystem\\PurchasingIntegration.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\SolemateSystem\\PurchasingIntegration.cs",
+              "RelativeToolTip": "SolemateSystem\\PurchasingIntegration.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAgwB0AAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T13:15:06.417Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "FrmStaffDashboard.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\SolemateSystem\\FrmStaffDashboard.Designer.cs",
+              "RelativeDocumentMoniker": "SolemateSystem\\FrmStaffDashboard.Designer.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\SolemateSystem\\FrmStaffDashboard.Designer.cs",
+              "RelativeToolTip": "SolemateSystem\\FrmStaffDashboard.Designer.cs",
+              "ViewState": "AgIAAIQDAAAAAAAAAAAkwJYDAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T13:18:14.243Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "ThemeHelper.cs",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\ThemeHelper.cs",
+              "RelativeDocumentMoniker": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\ThemeHelper.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\ThemeHelper.cs",
+              "RelativeToolTip": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\ThemeHelper.cs",
+              "ViewState": "AgIAAFYAAAAAAAAAAAAkwF8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T14:03:59.989Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "DBHelper.cs",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\DBHelper.cs",
+              "RelativeDocumentMoniker": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\DBHelper.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateDeliverySystem\\SolemateDeliverySystem\\DBHelper.cs",
+              "RelativeToolTip": "..\\SolemateDeliverySystem\\SolemateDeliverySystem\\DBHelper.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAArwB0AAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T13:58:08.167Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "RecordEstimateForm.cs",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\Solemate_Purchasingg\\Solemate_Purchasingg\\Forms\\RecordEstimateForm.cs",
+              "RelativeDocumentMoniker": "..\\Solemate_Purchasingg\\Solemate_Purchasingg\\Forms\\RecordEstimateForm.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\Solemate_Purchasingg\\Solemate_Purchasingg\\Forms\\RecordEstimateForm.cs",
+              "RelativeToolTip": "..\\Solemate_Purchasingg\\Solemate_Purchasingg\\Forms\\RecordEstimateForm.cs",
+              "ViewState": "AgIAAEEAAAAAAAAAAAAkwFAAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T13:42:49.341Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "RecordEstimateForm.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\Solemate_Purchasingg\\Solemate_Purchasingg\\Forms\\RecordEstimateForm.Designer.cs",
+              "RelativeDocumentMoniker": "..\\Solemate_Purchasingg\\Solemate_Purchasingg\\Forms\\RecordEstimateForm.Designer.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\Solemate_Purchasingg\\Solemate_Purchasingg\\Forms\\RecordEstimateForm.Designer.cs",
+              "RelativeToolTip": "..\\Solemate_Purchasingg\\Solemate_Purchasingg\\Forms\\RecordEstimateForm.Designer.cs",
+              "ViewState": "AgIAALkAAAAAAAAAAAAAwMgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T13:35:56.349Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "FormNotifications.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\SolemateSystem\\FormNotifications.cs",
+              "RelativeDocumentMoniker": "SolemateSystem\\FormNotifications.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\SolemateSystem\\FormNotifications.cs [Design]",
+              "RelativeToolTip": "SolemateSystem\\FormNotifications.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T13:31:09.445Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Solemate.dbml",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\Solemate_Purchasingg\\Solemate_Purchasingg\\Solemate.dbml",
+              "RelativeDocumentMoniker": "..\\Solemate_Purchasingg\\Solemate_Purchasingg\\Solemate.dbml",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\Solemate_Purchasingg\\Solemate_Purchasingg\\Solemate.dbml",
+              "RelativeToolTip": "..\\Solemate_Purchasingg\\Solemate_Purchasingg\\Solemate.dbml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001722|",
+              "WhenOpened": "2026-12-06T13:20:24.813Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Solemate.dbml",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\SolemateSystem\\Solemate.dbml",
+              "RelativeDocumentMoniker": "SolemateSystem\\Solemate.dbml",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\SolemateSystem\\Solemate.dbml",
+              "RelativeToolTip": "SolemateSystem\\Solemate.dbml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001722|",
+              "WhenOpened": "2026-12-06T11:23:52.148Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Database.cs",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\SolemateSystem\\Database.cs",
+              "RelativeDocumentMoniker": "SolemateSystem\\Database.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\SolemateSystem\\Database.cs",
+              "RelativeToolTip": "SolemateSystem\\Database.cs",
+              "ViewState": "AgIAACQFAAAAAAAAAAAAwIIFAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T10:53:33.958Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Solemate.cs",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\Solemate_Purchasingg\\Solemate_Purchasingg\\Solemate.cs",
+              "RelativeDocumentMoniker": "..\\Solemate_Purchasingg\\Solemate_Purchasingg\\Solemate.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\Solemate_Purchasingg\\Solemate_Purchasingg\\Solemate.cs",
+              "RelativeToolTip": "..\\Solemate_Purchasingg\\Solemate_Purchasingg\\Solemate.cs",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T13:06:44.157Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "FrmAdminDashboard.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\SolemateSystem\\FrmAdminDashboard.cs",
+              "RelativeDocumentMoniker": "SolemateSystem\\FrmAdminDashboard.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\SolemateSystem\\FrmAdminDashboard.cs [Design]",
+              "RelativeToolTip": "SolemateSystem\\FrmAdminDashboard.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T10:58:43.624Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "FormWorkFlowHistory.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\SolemateSystem\\FormWorkFlowHistory.cs",
+              "RelativeDocumentMoniker": "SolemateSystem\\FormWorkFlowHistory.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\SolemateSystem\\FormWorkFlowHistory.cs [Design]",
+              "RelativeToolTip": "SolemateSystem\\FormWorkFlowHistory.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T10:58:05.195Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\SolemateSystem\\Program.cs",
+              "RelativeDocumentMoniker": "SolemateSystem\\Program.cs",
+              "ToolTip": "C:\\Users\\jonie\\Documents\\solemate\\Solemate\\SolemateSystem\\SolemateSystem\\Program.cs",
+              "RelativeToolTip": "SolemateSystem\\Program.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAqwCAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T10:54:52.95Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
