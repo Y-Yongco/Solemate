@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../SolemateDeliverySystem/SolemateDeliverySystem/SolemateDeliverySystem.csproj" Id="8678b51e-17d5-4528-af0f-8d15cb50cc85" />
+  <Project Path="../SolemateInventoryApp/SolemateInventoryApp/SolemateInventoryApp.csproj" Id="6b7b8b74-1408-40f9-90d3-a9246fb467d6" />
+  <Project Path="../Solemate_Purchasingg/Solemate_Purchasingg/Solemate_Purchasingg.csproj" Id="b7ef81bb-a501-4e71-bac7-698cee3f2c57" />
+  <Project Path="SolemateSystem/SolemateSystem.csproj" Id="ff97f873-c9b8-482f-aa46-4545ef450058" />
+</Solution>
