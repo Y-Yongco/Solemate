@@ -1,0 +1,33 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SolemateInventoryApp", "..\SolemateInventoryApp\SolemateInventoryApp\SolemateInventoryApp.csproj", "{6B7B8B74-1408-40F9-90D3-A9246FB467D6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Solemate_Purchasingg", "..\Solemate_Purchasingg\Solemate_Purchasingg\Solemate_Purchasingg.csproj", "{B7EF81BB-A501-4E71-BAC7-698CEE3F2C57}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SolemateSystem", "SolemateSystem\SolemateSystem.csproj", "{FF97F873-C9B8-482F-AA46-4545EF450058}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6B7B8B74-1408-40F9-90D3-A9246FB467D6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6B7B8B74-1408-40F9-90D3-A9246FB467D6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6B7B8B74-1408-40F9-90D3-A9246FB467D6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6B7B8B74-1408-40F9-90D3-A9246FB467D6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B7EF81BB-A501-4E71-BAC7-698CEE3F2C57}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B7EF81BB-A501-4E71-BAC7-698CEE3F2C57}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B7EF81BB-A501-4E71-BAC7-698CEE3F2C57}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B7EF81BB-A501-4E71-BAC7-698CEE3F2C57}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FF97F873-C9B8-482F-AA46-4545EF450058}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FF97F873-C9B8-482F-AA46-4545EF450058}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FF97F873-C9B8-482F-AA46-4545EF450058}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FF97F873-C9B8-482F-AA46-4545EF450058}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
